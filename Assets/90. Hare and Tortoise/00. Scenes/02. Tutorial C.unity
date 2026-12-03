@@ -176,17 +176,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
---- !u!114 &12232652 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7741294714560675882, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
-  m_PrefabInstance: {fileID: 12232651}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!114 &12232653 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3074889852888795922, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
@@ -505,7 +494,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 145870813}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.100966742, y: -0.257401207, z: 0.027053957, w: 0.960634384}
+  m_LocalRotation: {x: 0.100966744, y: -0.2574012, z: 0.027053958, w: 0.9606344}
   m_LocalPosition: {x: 0, y: 3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -3637,7 +3626,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 50, y: 2.86, z: 102.2}
-  m_LocalScale: {x: 12, y: 5, z: 0.45}
+  m_LocalScale: {x: 13, y: 5, z: 0.45}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 990000002}
@@ -8862,7 +8851,7 @@ Transform:
   m_GameObject: {fileID: 5330328790649057952}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 70, z: 35}
+  m_LocalPosition: {x: 0, y: 40, z: 35}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10721,7 +10710,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 40
+  orthographic size: 22
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2

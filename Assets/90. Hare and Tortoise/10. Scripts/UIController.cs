@@ -1,4 +1,5 @@
-﻿using TMPro;
+﻿// *추후 확인
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -86,7 +87,7 @@ namespace HareAndTortoise
             StopTutorialSubtitles();
             // 씬이 끝나면 OnDestroy에서 취소하므로 별도의 연결 토큰은 필요 없다.
             subtitleCancellation = new CancellationTokenSource();
-            PlayTutorialSubtitles(messages, subtitleCancellation.Token);
+            _ = PlayTutorialSubtitles(messages, subtitleCancellation.Token);
         }
 
         private async UniTaskVoid PlayTutorialSubtitles(string[] messages, CancellationToken token)

@@ -186488,7 +186488,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1414452387}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.100966742, y: -0.257401207, z: 0.027053957, w: 0.960634384}
+  m_LocalRotation: {x: 0.100966744, y: -0.2574012, z: 0.027053958, w: 0.9606344}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -285476,7 +285476,7 @@ GameObject:
   - component: {fileID: 281538458231883762}
   m_Layer: 0
   m_Name: mixamorig:Hips
-  m_TagString: Untagged
+  m_TagString: Hare
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -285535,7 +285535,7 @@ GameObject:
   - component: {fileID: 8740855914090774336}
   m_Layer: 0
   m_Name: Bunny_Humanoid_Rig
-  m_TagString: Untagged
+  m_TagString: Hare
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -287413,13 +287413,57 @@ PrefabInstance:
       propertyPath: landmineCountText
       value: 
       objectReference: {fileID: 3796231105532009331}
+    - target: {fileID: 3478102651571039529, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4292275444
+      objectReference: {fileID: 0}
     - target: {fileID: 3986977547522640765, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
       propertyPath: m_text
       value: "\uC544\uB2C8\uC624(\uD0C0\uC774\uD2C0\uB85C \uB3CC\uC544\uAC00\uAE30)"
       objectReference: {fileID: 0}
+    - target: {fileID: 3986977547522640765, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4292275444
+      objectReference: {fileID: 0}
+    - target: {fileID: 4838642776592316957, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4292275444
+      objectReference: {fileID: 0}
+    - target: {fileID: 5075869088210967559, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4280692764
+      objectReference: {fileID: 0}
+    - target: {fileID: 5164210811606883659, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4292275444
+      objectReference: {fileID: 0}
+    - target: {fileID: 5700612212025965839, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4285182432
+      objectReference: {fileID: 0}
+    - target: {fileID: 5848544633090856797, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4288787365
+      objectReference: {fileID: 0}
     - target: {fileID: 7663568526895098352, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
       propertyPath: m_Name
       value: TotalUI
+      objectReference: {fileID: 0}
+    - target: {fileID: 8999600000000000008, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4288787365
+      objectReference: {fileID: 0}
+    - target: {fileID: 8999600000000000016, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4288787365
+      objectReference: {fileID: 0}
+    - target: {fileID: 8999600000000000024, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4288787365
+      objectReference: {fileID: 0}
+    - target: {fileID: 8999600000000000032, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4285182432
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -288469,7 +288513,7 @@ GameObject:
   - component: {fileID: 5694760003236513160}
   m_Layer: 0
   m_Name: BUNNY_FIX_01_texture_mapping
-  m_TagString: Untagged
+  m_TagString: Hare
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -290456,7 +290500,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.6068517, z: -0, w: -0.79481506}
   m_LocalPosition: {x: -14.99986, y: 2.5, z: -28.02153}
-  m_LocalScale: {x: 7.8999996, y: 5, z: 0.45000002}
+  m_LocalScale: {x: 13, y: 5, z: 0.45000002}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8801000000000000028}
@@ -290537,7 +290581,7 @@ Transform:
   m_GameObject: {fileID: 8801000000000000000}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 70, z: 35}
+  m_LocalPosition: {x: 0, y: 40, z: 35}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -290578,7 +290622,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 40
+  orthographic size: 22
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -290772,17 +290816,6 @@ MonoBehaviour:
   maxSize: 60
   terrain: {fileID: 981207912}
   landminePrefab: {fileID: 6666970248652088232, guid: 8ebf8f8bd7ddcad40b5bb4f0e0f5b089, type: 3}
---- !u!114 &8801000000000000015 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7741294714560675882, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
-  m_PrefabInstance: {fileID: 3796231105532009329}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &8801000000000000019
 GameObject:
   m_ObjectHideFlags: 0

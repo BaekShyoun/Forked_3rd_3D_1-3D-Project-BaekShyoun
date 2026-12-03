@@ -1,3 +1,4 @@
+﻿// *추후 확인
 using System.Threading;
 using UnityEngine;
 using UnityEngine.AI;
@@ -361,7 +362,7 @@ namespace HareAndTortoise
             {
                 SetHareMoving(0f);
                 state = HareState.Sleeping;
-                Sleep();
+                _ = Sleep();
             }
         }
 
@@ -465,14 +466,14 @@ namespace HareAndTortoise
                     boneBody.angularVelocity = spinVelocity;
                 }
                 
-                RecoverFromRagdoll();
+                _ = RecoverFromRagdoll();
                 return;
             }
             
             rBody.AddForce(impulse, ForceMode.Impulse);
             animator.SetBool(IsSleeping, true);
 
-            RecoverFromKnockBack(rBody);
+            _ = RecoverFromKnockBack(rBody);
         }
         
         public void NotifyFlightCollision(Collision collision)

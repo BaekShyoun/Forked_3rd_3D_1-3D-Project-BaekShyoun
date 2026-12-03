@@ -21,8 +21,9 @@ namespace HareAndTortoise
         private void OnCollisionEnter(Collision collision)
         {
             if (hasExploded) return;
-            if (collision.gameObject.layer != LayerMask.NameToLayer("Ground")) return;
-            Explode();
+            bool isHitGround = (collision.gameObject.layer == LayerMask.NameToLayer("Ground"));
+            bool isHitHare = collision.gameObject.CompareTag("Hare");
+            if (isHitGround || isHitHare) Explode();
         }
 
         private void Explode()

@@ -2016,16 +2016,19 @@ MonoBehaviour:
   grenadePrefab: {fileID: 0}
   grenadeHoldPoint: {fileID: 0}
   throwSpeed: 12
-  throwUpwardSpeed: 5
   trajectoryLine: {fileID: 0}
   trajectoryPointCount: 60
   trajectoryTimeStep: 0.1
   aimSensitivity: 0.04
-  minAimDistance: 1
-  maxAimDistance: 25
-  throwFlightTime: 1.2
-  aimCameraPitch: 50
+  aimPitchMin: -35
+  aimPitchMax: 65
+  throwArcAngle: 10
   aimCameraDistance: 10
+  aimCameraHeight: 1.4
+  aimShoulderOffset: 0.65
+  aimFieldOfView: 45
+  aimCameraBlendSpeed: 10
+  grenadePreviewRadius: 0.05
   landingCircle: {fileID: 0}
   landingCircleRadius: 0.5
   landingCirclePointCount: 40
@@ -3657,7 +3660,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 50, y: 2.86, z: 101.99}
-  m_LocalScale: {x: 12, y: 5, z: 0}
+  m_LocalScale: {x: 13, y: 5, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 990000002}
@@ -4144,17 +4147,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
---- !u!114 &1504564370 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7741294714560675882, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
-  m_PrefabInstance: {fileID: 1504564369}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!114 &1504564371 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3074889852888795922, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
@@ -7377,6 +7369,7 @@ MonoBehaviour:
   horizontalImpulse: 8
   upwardImpulse: 5
   attackedDuration: 10
+  spinImpulse: 15
   ragdollHips: {fileID: 0}
 --- !u!195 &3371095980158876153
 NavMeshAgent:
@@ -8370,6 +8363,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2785851217701929885}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &8998000000000000001
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a05c7afb559e44bd90f449c0e4d773a5, type: 3}
 --- !u!4 &9050405171109578076
 Transform:
   m_ObjectHideFlags: 0
@@ -8401,24 +8407,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3597033120860223668}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &8998000000000000001
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications: []
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: a05c7afb559e44bd90f449c0e4d773a5, type: 3}
---- !u!4 &8998000000000000002 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 353815857, guid: a05c7afb559e44bd90f449c0e4d773a5, type: 3}
-  m_PrefabInstance: {fileID: 8998000000000000001}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -8431,4 +8419,4 @@ SceneRoots:
   - {fileID: 490215661702410840}
   - {fileID: 779589466732723698}
   - {fileID: 1711506613}
-  - {fileID: 8998000000000000002}
+  - {fileID: 8998000000000000001}
