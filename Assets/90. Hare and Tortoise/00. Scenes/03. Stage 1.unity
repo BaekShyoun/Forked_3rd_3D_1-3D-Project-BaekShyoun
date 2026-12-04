@@ -13802,6 +13802,7 @@ GameObject:
   m_Component:
   - component: {fileID: 104780244}
   - component: {fileID: 104780245}
+  - component: {fileID: 104780246}
   m_Layer: 0
   m_Name: Inline - Cyan
   m_TagString: Untagged
@@ -14098,6 +14099,22 @@ MonoBehaviour:
   showGuide: 1
   showDirectionArrows: 1
   showLabel: 1
+--- !u!114 &104780246
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 104780243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8bb3e76a0ce4c03808e24c3071b1f56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HareAndTortoise.HareRouteLine
+  lineMaterial: {fileID: 2100000, guid: 1bdb0c3f70ef4adfab99e0fb7064fe75, type: 2}
+  lineWidth: 0.3
+  heightOffset: 0.05
+  showDuringRace: 0
 --- !u!1 &106548754
 GameObject:
   m_ObjectHideFlags: 0
