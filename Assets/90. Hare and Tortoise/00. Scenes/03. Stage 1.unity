@@ -14110,10 +14110,14 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d8bb3e76a0ce4c03808e24c3071b1f56, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HareAndTortoise.HareRouteLine
+  m_EditorClassIdentifier: Assembly-CSharp::HareAndTortoise.CourseGuideLine
   lineMaterial: {fileID: 2100000, guid: 1bdb0c3f70ef4adfab99e0fb7064fe75, type: 2}
   lineWidth: 0.3
   heightOffset: 0.05
+  showArrows: 1
+  arrowCount: 12
+  arrowLength: 1.1
+  arrowHalfWidth: 0.4
   showDuringRace: 0
 --- !u!1 &106548754
 GameObject:
@@ -223016,6 +223020,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1674853546}
   - component: {fileID: 1674853547}
+  - component: {fileID: 1674853548}
   m_Layer: 0
   m_Name: Outline - Magenta
   m_TagString: Untagged
@@ -223023,6 +223028,26 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1674853548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1674853545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8bb3e76a0ce4c03808e24c3071b1f56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HareAndTortoise.CourseGuideLine
+  lineMaterial: {fileID: 2100000, guid: e6378e55e6934b6ea45d05ad84f8965f, type: 2}
+  lineWidth: 0.3
+  heightOffset: 0.05
+  showArrows: 1
+  arrowCount: 12
+  arrowLength: 1.1
+  arrowHalfWidth: 0.4
+  showDuringRace: 0
 --- !u!4 &1674853546
 Transform:
   m_ObjectHideFlags: 0
