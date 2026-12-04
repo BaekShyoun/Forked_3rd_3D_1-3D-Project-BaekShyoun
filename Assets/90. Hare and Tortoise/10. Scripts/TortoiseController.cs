@@ -58,7 +58,10 @@ namespace HareAndTortoise
 
         public bool IsAiming => 
             RaceManager.Instance.CanAttack && RaceManager.Instance.canStartTortoise && heldGrenade != null
-            && SimpleInput.GetMouseButton(SimpleInput.MouseButton.Right);
+            && SimpleInput.GetMouseButton(SimpleInput.MouseButton.Right) && IsWatchingHare == false;
+
+        // 토끼 비행 카메라가 화면을 차지하는 동안(전환 블렌드 포함)에는 거북이 조작을 멈춘다.
+        private bool IsWatchingHare => hareFlightCamera != null && hareFlightCamera.IsShowingHare;
         
         [Header("Landing Circle Settings")]
         [SerializeField] private LineRenderer landingCircle;
@@ -148,6 +151,8 @@ namespace HareAndTortoise
         {
             if (RaceManager.Instance.canStartTortoise == false) return;
             if (isThrowing) return;
+            // 토끼를 비추는 동안 화면 밖에서 시점이 돌아가지 않도록 막는다.
+            if (IsWatchingHare) return;
             Vector2 delta = SimpleInput.GetMouseDelta();
             if (IsAiming)
             {
@@ -176,7 +181,7 @@ namespace HareAndTortoise
             animator.SetFloat(Speed, 0f);
             if (RaceManager.Instance.canStartTortoise == false) return;
             // 토끼를 비추는 동안 화면 밖에서 거북이가 이동하지 않도록 막는다.
-            if (hareFlightCamera != null && hareFlightCamera.IsShowingHare) return;
+            if (IsWatchingHare) return;
             Vector2 inputAxis = SimpleInput.GetMoveAxisRaw();
             if (inputAxis.sqrMagnitude < 0.00001f) return;
 
@@ -246,6 +251,8 @@ namespace HareAndTortoise
             
             if (RaceManager.Instance.CanAttack == false) return;
             if (RaceManager.Instance.canStartTortoise == false) return;
+            // 토끼를 비추는 동안에는 수류탄 꺼내기·집어넣기와 투척을 받지 않는다.
+            if (IsWatchingHare) return;
             if (SimpleInput.GetMouseButton(SimpleInput.MouseButton.Right) == false) return;
             if (SimpleInput.GetKeyDown(Key.F))
             {
