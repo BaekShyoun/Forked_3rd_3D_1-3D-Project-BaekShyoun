@@ -26,12 +26,12 @@ namespace HareAndTortoise
         [SerializeField] private Transform inlineWaypoints; // 인라인 경유지점
         private int waypointIndex; // 앞으로 향할 경유지점 번호
 
-        public bool HasDoneRoute => inlineWaypoints != null && inlineWaypoints.childCount > 0 &&
-                                    waypointIndex >= inlineWaypoints.childCount;
+        public bool HasRoute => inlineWaypoints != null && inlineWaypoints.childCount > 0;
+        public bool HasDoneRoute => HasRoute && waypointIndex >= inlineWaypoints.childCount;
         
         // 마지막 경유지로 향하는 도중 날아가 결승선을 넘어도 골인을 인정한다.
-        public bool CanFinishInFlight => IsInFlight && inlineWaypoints != null &&
-            inlineWaypoints.childCount > 0 && waypointIndex >= inlineWaypoints.childCount - 1;
+        public bool CanFinishInFlight 
+            => IsInFlight && HasRoute && waypointIndex >= inlineWaypoints.childCount - 1;
 
         // 복귀 범위
         [Header("복귀")]
@@ -196,11 +196,10 @@ namespace HareAndTortoise
                 foundPosition = NavMesh.SamplePosition(recoveryPosition, out hit, 3f, agent.areaMask);
             }
 
-            // 경유지점 변경을 위해
-            bool hasReturnWaypoint = TrySetReturnWaypoint(recoveryPosition);
+            // 최종 착지 위치에서 가까운 경유 지점을 복귀 목표 지점으로 정한다.
+            TrySetReturnWaypoint(recoveryPosition);
 
-            if (foundPosition == false && 
-                (RaceManager.Instance.IsStage1 == false || hasReturnWaypoint)) 
+            if (foundPosition == false) 
             { 
                 foundPosition = NavMesh.SamplePosition(prevPos, out hit, 3f, agent.areaMask);
             }
@@ -376,7 +375,7 @@ namespace HareAndTortoise
         
         private void MoveToGoal()
         {
-            if(RaceManager.Instance.IsStage1)
+            if(HasRoute)
             {
                 FollowStageRoute();
                 return;
@@ -466,8 +465,7 @@ namespace HareAndTortoise
             // 날아가기 직전 위치
             if (state == HareState.ToGoal)
             {
-                prevPos = RaceManager.Instance.IsStage1 ? agent.nextPosition : transform.position;
-
+                prevPos = agent.nextPosition;
             }
             
             SetHareMoving(0f);

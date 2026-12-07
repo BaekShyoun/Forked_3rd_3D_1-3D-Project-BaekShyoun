@@ -77,8 +77,9 @@ namespace HareAndTortoise
         [SerializeField] private Transform outlineWaypoints;
         [SerializeField] private float checkpointRadius = 2f;
         [SerializeField] private int waypointIndex;
-        public bool HasDoneRoute => outlineWaypoints != null && outlineWaypoints.childCount > 0
-                                                             && waypointIndex >= outlineWaypoints.childCount;
+
+        public bool HasRoute => outlineWaypoints != null && outlineWaypoints.childCount > 0;
+        public bool HasDoneRoute => HasRoute && waypointIndex >= outlineWaypoints.childCount;
         
         
         // 입력 회전량들을 모아둘겁니다
@@ -114,7 +115,7 @@ namespace HareAndTortoise
             if (RaceManager.Instance.CanAttack)
                 animator.SetBool(Aiming, IsAiming && isThrowing == false);
 
-            if (RaceManager.Instance.IsStage1 && RaceManager.Instance.canStartTortoise)
+            if (HasRoute && RaceManager.Instance.canStartTortoise)
                 CheckStageRoute();
         }
 

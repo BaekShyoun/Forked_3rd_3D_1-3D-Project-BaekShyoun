@@ -73,11 +73,10 @@ namespace HareAndTortoise
             if (other.CompareTag("Tortoise"))
             {
                 Debug.Log("거북이 결승선 진입 감지");
-                if (IsStage1)
-                {
-                    TortoiseController tortoise = other.GetComponentInParent<TortoiseController>();
-                    if (tortoise == null || tortoise.HasDoneRoute == false) return;
-                }
+                TortoiseController tortoise = other.GetComponentInParent<TortoiseController>();
+                if (tortoise != null && tortoise.HasRoute && tortoise.HasDoneRoute == false)
+                    return;
+                
                 Debug.Log($"거북이 승리!");
                 itemUI.ShowResult(IsStage1
                     ? "거북이 승리!\n스테이지 선택으로 돌아가시겠습니까?"
@@ -92,10 +91,8 @@ namespace HareAndTortoise
             HareController hare = other.GetComponentInParent<HareController>();
             if (hare != null)
             {
-                if (IsStage1)
-                {
-                    if (hare.HasDoneRoute == false && hare.CanFinishInFlight == false) return;
-                }
+                if (hare.HasRoute && hare.HasDoneRoute == false 
+                                  && hare.CanFinishInFlight == false) return;
                 Debug.Log($"토끼 승리!");
                 itemUI.ShowResult(IsStage1
                     ? "토끼 승리!\n스테이지 선택으로 돌아가시겠습니까?"
@@ -131,11 +128,10 @@ namespace HareAndTortoise
             canStartTortoise = false;
             canStartHare = false;
 
-            if (stageType == StageType.Stage1)
-            {
+            if (hareTransform != null && hareSpawnPoint != null)
                 hareTransform.GetComponent<HareController>().PlaceAtSpawn(hareSpawnPoint);
+            if (tortoiseTransform != null && tortoiseSpawnPoint != null)
                 tortoiseTransform.GetComponent<TortoiseController>().PlaceAtSpawn(tortoiseSpawnPoint);
-            }
             
             itemUI.ShowRaceText(HasPreparation ? null : "Enter를 눌러 경주 시작");
             
