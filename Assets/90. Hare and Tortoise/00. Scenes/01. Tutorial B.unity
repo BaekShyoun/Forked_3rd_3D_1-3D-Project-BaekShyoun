@@ -7286,7 +7286,7 @@ MonoBehaviour:
   sleepRadius: 7
   horizontalImpulse: 8
   upwardImpulse: 5
-  attackedDuration: 20
+  wakeUpDuration: 20
   spinImpulse: 15
   ragdollHips: {fileID: 0}
 --- !u!195 &3371095980158876153

@@ -138,7 +138,7 @@ namespace HareAndTortoise
             IsPreParing = HasPreparation;
             if (HasPreparation)
             {
-                // Stage1의 스폰 배치를 마친 실제 위치를 기준으로 준비 카메라를 맞춘다.
+                // 스폰 배치(스폰 지점이 연결된 씬만)를 마친 실제 위치를 기준으로 준비 카메라를 맞춘다.
                 PrepCameraController preparationCamera = cameras[0].GetComponent<PrepCameraController>();
                 if (preparationCamera != null) preparationCamera.FocusOnRacers();
                 SelectCamera(0);
