@@ -109,14 +109,14 @@ namespace HareAndTortoise
             }
 
             string prefabPath = AssetDatabase.GUIDToAssetPath(GrenadePrefabGuid);
-            TortoiseGrenade prefab = AssetDatabase.LoadAssetAtPath<TortoiseGrenade>(prefabPath);
+            GrenadeItem prefab = AssetDatabase.LoadAssetAtPath<GrenadeItem>(prefabPath);
             if (prefab == null)
             {
                 Debug.LogWarning("[Grenade Test] TortoiseGrenade prefab could not be loaded.");
                 return;
             }
 
-            TortoiseGrenade grenade = Instantiate(prefab, launchPoint, Quaternion.identity);
+            GrenadeItem grenade = Instantiate(prefab, launchPoint, Quaternion.identity);
             GrenadeDirectHitTest probe = grenade.gameObject.AddComponent<GrenadeDirectHitTest>();
             probe.isProjectileProbe = true;
             probe.expectedTarget = target;
