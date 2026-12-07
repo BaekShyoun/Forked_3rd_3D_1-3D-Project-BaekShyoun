@@ -80,7 +80,7 @@ namespace HareAndTortoise
 
         private async UniTaskVoid RecoverFromKnockBack(Rigidbody rBody)
         {
-            await UniTask.WaitForSeconds(wakeUpDuration, cancellationToken: destroyToken);
+            await UniTask.WaitForSeconds(Rule.WakeUpDuration, cancellationToken: destroyToken);
             animator.SetBool(IsSleeping, false);
 
             // 물리 움직임이 멈출 때까지 대기

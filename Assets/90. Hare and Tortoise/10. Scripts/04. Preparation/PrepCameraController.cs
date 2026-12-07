@@ -92,7 +92,7 @@ namespace HareAndTortoise
 
             position.y = terrain.SampleHeight(position) + terrain.GetPosition().y;
 
-            if (RaceManager.Instance.TryUseLandmine() == false) return;
+            if (RaceManager.Instance.TryUseItem(ItemType.Landmine) == false) return;
             Instantiate(landminePrefab, position, Quaternion.identity);
             SoundManager.Play(SoundEffect.LandminePlace);
         }

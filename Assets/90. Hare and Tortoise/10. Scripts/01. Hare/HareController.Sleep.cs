@@ -36,7 +36,7 @@ namespace HareAndTortoise
         {
             animator.SetBool(IsSleeping, true);
             RaceManager.Instance.NotifyHareSleeping();
-            await UniTask.WaitForSeconds(wakeUpDuration, cancellationToken: destroyToken);
+            await UniTask.WaitForSeconds(Rule.WakeUpDuration, cancellationToken: destroyToken);
             animator.SetBool(IsSleeping, false);
             SetReturnStat();
         }

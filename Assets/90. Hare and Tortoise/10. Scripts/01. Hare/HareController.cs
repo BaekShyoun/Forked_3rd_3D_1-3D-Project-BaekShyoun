@@ -15,13 +15,9 @@ namespace HareAndTortoise
 
         private CancellationToken destroyToken;
 
-        [Header("Level Design")] 
-        [SerializeField] private float moveSpeed = 3.5f;
-        
-        // 피격 후 복귀 설정
-        [Header("Recovery Settings")]
-        [SerializeField] private int returnSearchRange = 8;
-        [SerializeField] private float wakeUpDuration = 10f; // 기상까지 기다리는 시간
+        // 속도·기상 대기·복귀 범위처럼 스테이지마다 달라지는 값은 스테이지 규칙에서 읽는다.
+        private StageRule Rule => RaceManager.Instance.Rule;
+
         private Vector3 returnPos; // 수면, 피격으로 코스를 벗어난 후 돌아갈 위치
         
         public bool IsInFlight { get; private set; }

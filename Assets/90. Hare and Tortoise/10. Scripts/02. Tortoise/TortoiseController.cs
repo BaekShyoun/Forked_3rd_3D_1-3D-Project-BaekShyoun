@@ -259,7 +259,7 @@ namespace HareAndTortoise
             {
                 if (heldGrenade == null)
                 {
-                    if (RaceManager.Instance.GrenadeCount <= 0)
+                    if (RaceManager.Instance.GetItemCount(ItemType.Grenade) <= 0)
                     {
                         SoundManager.Play(SoundEffect.ItemUnavailable);
                         return;
@@ -296,7 +296,7 @@ namespace HareAndTortoise
         private void ThrowGrenade()
         {
             if (isThrowing || heldGrenade == null || isAimValid == false) return;
-            if (RaceManager.Instance.TryUseGrenade() == false) return;
+            if (RaceManager.Instance.TryUseItem(ItemType.Grenade) == false) return;
 
             // 손을 놓기 전까지 움직이므로 클릭 시점의 착지 위치와 도달 시간을 보관한다.
             pendingAimTarget = aimTarget;

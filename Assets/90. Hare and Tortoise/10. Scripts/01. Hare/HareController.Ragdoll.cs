@@ -112,7 +112,7 @@ namespace HareAndTortoise
 
         private async UniTaskVoid RecoverFromRagdoll()
         {
-            await UniTask.WaitForSeconds(wakeUpDuration, cancellationToken: destroyToken);
+            await UniTask.WaitForSeconds(Rule.WakeUpDuration, cancellationToken: destroyToken);
             float time = 0f;
             while (IsRagdollSleeping() == false && time < 3f)
             {

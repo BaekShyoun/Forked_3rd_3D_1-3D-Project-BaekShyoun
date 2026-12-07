@@ -3783,6 +3783,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HareAndTortoise.RaceManager
   stageType: 0
+  rule: {fileID: 11400000, guid: e16116df7ecc8914bbd07cd8dfcde0bc, type: 2}
   hareTransform: {fileID: 0}
   tortoiseTransform: {fileID: 0}
   hareSpawnPoint: {fileID: 0}

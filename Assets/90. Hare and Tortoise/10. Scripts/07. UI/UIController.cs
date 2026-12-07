@@ -69,8 +69,8 @@ namespace HareAndTortoise
 
         public void RefreshCounts()
         {
-            grenadeCountText.text = $"{RaceManager.Instance.GrenadeCount}";
-            landmineCountText.text = $"{RaceManager.Instance.LandmineCount}";
+            grenadeCountText.text = $"{RaceManager.Instance.GetItemCount(ItemType.Grenade)}";
+            landmineCountText.text = $"{RaceManager.Instance.GetItemCount(ItemType.Landmine)}";
         }
         
         public void ShowResult(string message)

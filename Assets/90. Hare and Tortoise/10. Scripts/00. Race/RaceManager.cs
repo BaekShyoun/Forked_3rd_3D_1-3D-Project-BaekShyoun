@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using Cysharp.Threading.Tasks;
 using Unity.Cinemachine;
+using System.Collections.Generic;
 
 namespace HareAndTortoise
 {
@@ -22,8 +23,10 @@ namespace HareAndTortoise
 
         [Header("Stage Settings")]
         [SerializeField] private StageType stageType = StageType.TutorialC;
-
+        [SerializeField] private StageRule rule; // 현 스테이지의 기본 설정
+        
         public bool IsStage1 => stageType == StageType.Stage1;
+        public StageRule Rule => rule;
         public bool CanSleep { get; private set; } = true;
         public bool CanAttack { get; private set; } = true;
         public bool HasPreparation { get; private set; } = true;
@@ -39,8 +42,6 @@ namespace HareAndTortoise
 
         public bool IsPreParing { get; private set; } = true;
 
-        [Header("Prepare Settings")]
-        [SerializeField] private float prepareDuration = 60f;
         public float PreparationRemaining { get; private set; }
         private bool isRequestToStart;
         private CancellationToken destroyToken;
@@ -49,13 +50,12 @@ namespace HareAndTortoise
         [SerializeField] private CinemachineCamera[] cameras;
         [SerializeField] private CinemachineBrain mainCam;
 
-        [Header("ItemCounts")]
-        [SerializeField] private int grenadeCount = 3;
-        [SerializeField] private int landmineCount = 3;
+        private readonly Dictionary<ItemType, int> itemCounts =
+            new Dictionary<ItemType, int>();
+        
+        [Header("ItemUI")]
         [SerializeField] private UIController itemUI;
 
-        public int GrenadeCount => grenadeCount;
-        public int LandmineCount => landmineCount;
         public bool IsRaceFinished => canDecideWinner;
         public bool CanSkipPreparation => HasPreparation && IsPreParing &&
             isRequestToStart == false && canDecideWinner == false;
@@ -110,9 +110,21 @@ namespace HareAndTortoise
         private void Awake()
         {
             Instance = this;
+            if (rule == null)
+                Debug.LogError($"{name}: 스테이지 규칙(StageRule)이 연결되지 않았습니다.", this);
             destroyToken = this.GetCancellationTokenOnDestroy();
             CheckStage();
-            PreparationRemaining = prepareDuration;
+            LoadItemCounts();
+            PreparationRemaining = rule.PrepareDuration;
+        }
+
+        private void LoadItemCounts()
+        {
+            itemCounts.Clear();
+            if (rule == null) return;
+            
+            foreach(ItemAllowance allowance in rule.Items)
+                itemCounts[allowance.Item] = allowance.Count;
         }
 
         private void OnDestroy()
@@ -169,26 +181,22 @@ namespace HareAndTortoise
             if (SimpleInput.GetKeyDown(Key.Digit1)) SceneManager.LoadScene(1);
         }
 
-        public bool TryUseGrenade()
+        // 이 스테이지에서 쓸 수 있는 아이템인가
+        public bool IsItemAllowed(ItemType item) => itemCounts.ContainsKey(item);
+        // 아이템 남은 개수(허용되지 않은 아이템일 경우 0)
+        public int GetItemCount(ItemType item)
+            => itemCounts.TryGetValue(item, out int count) ? count : 0;
+
+        // 아이템 쓰기. 남은 게 없으면 사용 불가 소리
+        public bool TryUseItem(ItemType item)
         {
-            if (grenadeCount <= 0)
+            if (GetItemCount(item) <= 0)
             {
                 SoundManager.Play(SoundEffect.ItemUnavailable);
                 return false;
             }
-            grenadeCount--;
-            itemUI.RefreshCounts();
-            return true;
-        }
-        
-        public bool TryUseLandmine()
-        {
-            if (landmineCount <= 0)
-            {
-                SoundManager.Play(SoundEffect.ItemUnavailable);
-                return false;
-            }
-            landmineCount--;
+
+            itemCounts[item]--;
             itemUI.RefreshCounts();
             return true;
         }
@@ -260,7 +268,7 @@ namespace HareAndTortoise
         
         private async UniTask StartCountDown()
         {
-            float remainTime = prepareDuration;
+            float remainTime = rule.PrepareDuration;
             while (remainTime > 0f && isRequestToStart == false)
             {
                 PreparationRemaining = Mathf.Max(0f, remainTime);

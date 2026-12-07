@@ -27,7 +27,7 @@ namespace HareAndTortoise
                 FollowStageRoute();
                 return;
             }
-            SetHareMoving(moveSpeed);
+            SetHareMoving(Rule.HareSpeed);
             if (agent.pathPending) return;
             if (agent.hasPath == false || (agent.destination - goalPoint.position).sqrMagnitude > 0.01f)
             {
@@ -50,7 +50,7 @@ namespace HareAndTortoise
         
         private void SetReturnStat()
         {
-            SetHareMoving(moveSpeed);
+            SetHareMoving(Rule.HareSpeed);
             state = HareState.Returning;
         }
 
@@ -77,7 +77,7 @@ namespace HareAndTortoise
 
         private void FollowStageRoute()
         {
-            SetHareMoving(moveSpeed);
+            SetHareMoving(Rule.HareSpeed);
             if (agent.pathPending) return;
             Transform target = waypointIndex < inlineWaypoints.childCount
                 ? inlineWaypoints.GetChild(waypointIndex)
@@ -100,8 +100,8 @@ namespace HareAndTortoise
         {
             if (inlineWaypoints == null || inlineWaypoints.childCount == 0) return -1;
             int maxIndex
-                = Mathf.Min(waypointIndex + returnSearchRange, inlineWaypoints.childCount - 1);
-            int minIndex = Mathf.Max(0, waypointIndex - returnSearchRange);
+                = Mathf.Min(waypointIndex + Rule.ReturnSearchRange, inlineWaypoints.childCount - 1);
+            int minIndex = Mathf.Max(0, waypointIndex - Rule.ReturnSearchRange);
             int bestIndex = -1;
             float bestSqrDistance = float.MaxValue;
             // float 값의 최댓값. 최솟값을 찾기 위해 일단 가장 큰 값으로 시작
