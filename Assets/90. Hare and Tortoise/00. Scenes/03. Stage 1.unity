@@ -13804,7 +13804,7 @@ GameObject:
   - component: {fileID: 104780245}
   - component: {fileID: 104780246}
   m_Layer: 0
-  m_Name: Inline - Cyan
+  m_Name: Hare Route
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -223022,7 +223022,7 @@ GameObject:
   - component: {fileID: 1674853547}
   - component: {fileID: 1674853548}
   m_Layer: 0
-  m_Name: Outline - Magenta
+  m_Name: Tortoise Route
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

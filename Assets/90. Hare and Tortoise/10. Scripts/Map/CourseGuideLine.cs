@@ -5,7 +5,7 @@ using UnityEngine.Rendering;
 namespace HareAndTortoise
 {
     // Scene 뷰 전용 코스 가이드(Stage1CourseGizmo)의 좌표를 게임 화면에 선과 진행 방향 화살표로 보여준다.
-    // Stage 1의 Inline - Cyan(토끼), Outline - Magenta(거북이)에 붙인다. 준비 단계에서만 보인다.
+    // Stage 1의 Hare Route(토끼), Tortoise Route(거북이)와 Tutorial C의 Hare Route에 붙인다. 준비 단계에서만 보인다.
     // 주의: 실제로 따라가는 것은 각 캐릭터의 경유지점(inlineWaypoints/outlineWaypoints)이다. 경유지점을 옮기면 가이드 좌표도 같이 맞춘다.
     [RequireComponent(typeof(Stage1CourseGizmo))]
     public class CourseGuideLine : MonoBehaviour
@@ -13,6 +13,8 @@ namespace HareAndTortoise
         [SerializeField] private Material lineMaterial;
         [SerializeField] private float lineWidth = 0.3f;
         [SerializeField] private float heightOffset = 0.05f; // 가이드 좌표 높이(0.16)에 더해 지면에 묻히지 않게 띄운다.
+        [Tooltip("순환 코스면 켠다(마지막 점과 첫 점을 잇는다). Tutorial C 같은 직선 코스는 끈다.")]
+        [SerializeField] private bool closedLoop = true;
 
         [Header("Direction Arrows")]
         [SerializeField] private bool showArrows = true;
@@ -41,17 +43,19 @@ namespace HareAndTortoise
             int arrows = showArrows ? Mathf.Max(0, arrowCount) : 0;
             lines = new LineRenderer[1 + arrows];
 
-            // 코스 선: 가이드는 닫힌 코스다.
+            // 코스 선: 순환 코스면 마지막 점과 첫 점을 잇는다.
             lines[0] = CreateLine(gameObject);
-            lines[0].loop = true;
+            lines[0].loop = closedLoop;
             lines[0].positionCount = world.Length;
             lines[0].SetPositions(world);
 
             // 진행 방향 화살표(꺾쇠). 가이드 점 순서가 경주 진행 방향과 같다.
-            int step = Mathf.Max(1, world.Length / Mathf.Max(1, arrows));
+            // 직선 코스는 마지막 점 다음 구간이 없으므로 구간 수가 하나 적다.
+            int segmentCount = closedLoop ? world.Length : world.Length - 1;
+            int step = Mathf.Max(1, segmentCount / Mathf.Max(1, arrows));
             for (int a = 0; a < arrows; a++)
             {
-                int i = (a * step) % world.Length;
+                int i = (a * step) % segmentCount;
                 Vector3 forward = world[(i + 1) % world.Length] - world[i];
                 forward.y = 0f;
                 if (forward.sqrMagnitude < 0.0001f) forward = Vector3.forward;
