@@ -22,17 +22,21 @@ namespace HareAndTortoise
         [Header("Goal Settings")]
         [SerializeField] private Transform goalPoint; // 토끼의 목표 지점
 
-        [Header("Stage1 Route Settings")] [SerializeField]
-        private Transform inlineWaypoints; // 인라인 경유지점
+        [Header("Stage1 Route Settings")]
+        [SerializeField] private Transform inlineWaypoints; // 인라인 경유지점
         private int waypointIndex; // 앞으로 향할 경유지점 번호
 
         public bool HasDoneRoute => inlineWaypoints != null && inlineWaypoints.childCount > 0 &&
                                     waypointIndex >= inlineWaypoints.childCount;
-
+        
         // 마지막 경유지로 향하는 도중 날아가 결승선을 넘어도 골인을 인정한다.
         public bool CanFinishInFlight => IsInFlight && inlineWaypoints != null &&
             inlineWaypoints.childCount > 0 && waypointIndex >= inlineWaypoints.childCount - 1;
 
+        // 복귀 범위
+        [Header("복귀")]
+        [SerializeField] private int returnSearchRange = 8;
+        
         [Header("Sleep Settings")]
         [SerializeField] private Transform sleepTree; // 토끼가 수면을 취할 나무 위치
         [SerializeField] private Transform sleepSpot; // 토끼가 실제로 잠드는 위치
@@ -192,7 +196,11 @@ namespace HareAndTortoise
                 foundPosition = NavMesh.SamplePosition(recoveryPosition, out hit, 3f, agent.areaMask);
             }
 
-            if (foundPosition == false && RaceManager.Instance.IsStage1 == false) 
+            // 경유지점 변경을 위해
+            bool hasReturnWaypoint = TrySetReturnWaypoint(recoveryPosition);
+
+            if (foundPosition == false && 
+                (RaceManager.Instance.IsStage1 == false || hasReturnWaypoint)) 
             { 
                 foundPosition = NavMesh.SamplePosition(prevPos, out hit, 3f, agent.areaMask);
             }
@@ -301,6 +309,45 @@ namespace HareAndTortoise
 
             if (agent.hasPath == false || (agent.destination - target.position).sqrMagnitude > 0.01f)
                 agent.SetDestination(target.position);
+        }
+
+        // 착지 위치에서 가장 가까운 경유지점 번호를 찾는다
+        // 경유 지점이 없으면 -1을 돌려준다.(기존 방식대로 prevPos로 일단 복귀)
+        private int FindReturnWaypointIndex(Vector3 landedPosition)
+        {
+            if (inlineWaypoints == null || inlineWaypoints.childCount == 0) return -1;
+            int maxIndex
+                = Mathf.Min(waypointIndex + returnSearchRange, inlineWaypoints.childCount - 1);
+            int minIndex = Mathf.Max(0, waypointIndex - returnSearchRange);
+            int bestIndex = -1;
+            float bestSqrDistance = float.MaxValue;
+            // float 값의 최댓값. 최솟값을 찾기 위해 일단 가장 큰 값으로 시작
+            for (int i = minIndex; i <= maxIndex; i++)
+            {
+                Vector3 offset = inlineWaypoints.GetChild(i).position - landedPosition;
+                offset.y = 0f;
+                if (offset.sqrMagnitude < bestSqrDistance)
+                {
+                    bestSqrDistance = offset.sqrMagnitude;
+                    bestIndex = i;
+                }
+            }
+            return bestIndex;
+        }
+
+        // 착지 위치에서 가장 가까운 경유 지점을 목표로 정함
+        // 성공시 prevPos와 waypointIndex를 가까운 경유지점으로 바꾼다.
+        // 실패시 기존대로 맞은 자리로 복귀
+        private bool TrySetReturnWaypoint(Vector3 landedPosition)
+        {
+            int index = FindReturnWaypointIndex(landedPosition);
+            if (index < 0) return false;
+            Vector3 waypointPosition = inlineWaypoints.GetChild(index).position;
+            if (NavMesh.SamplePosition(waypointPosition,
+                    out NavMeshHit hit, 1f, agent.areaMask) == false) return false;
+            waypointIndex = index;
+            prevPos = hit.position;
+            return true;
         }
         
         # endregion
@@ -515,6 +562,7 @@ namespace HareAndTortoise
             agent.enabled = true;
             agent.Warp(hit.position);
 
+            TrySetReturnWaypoint(hit.position);
             SetReturnStat();
         }
     }
