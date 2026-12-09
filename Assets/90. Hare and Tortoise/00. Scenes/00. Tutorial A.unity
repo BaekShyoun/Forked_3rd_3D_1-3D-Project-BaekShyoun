@@ -6759,6 +6759,7 @@ MonoBehaviour:
   maxSize: 60
   terrain: {fileID: 0}
   landminePrefab: {fileID: 6666970248652088232, guid: 8ebf8f8bd7ddcad40b5bb4f0e0f5b089, type: 3}
+  landminePreviewPrefab: {fileID: 6666970248652088232, guid: c3be8f9c5c86468c966ce3cd85a41da7, type: 3}
 --- !u!4 &3016049804644079811
 Transform:
   m_ObjectHideFlags: 0

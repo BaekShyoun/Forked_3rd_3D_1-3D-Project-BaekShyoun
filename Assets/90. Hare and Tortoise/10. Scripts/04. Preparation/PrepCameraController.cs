@@ -22,10 +22,12 @@ namespace HareAndTortoise
         [Header("MapSettings")]
         [SerializeField] private Terrain terrain;
         [SerializeField] private GameObject landminePrefab;
+        [SerializeField] private GameObject landminePreviewPrefab;
         private Vector2 mapMin;
         private Vector2 mapMax;
 
         private CinemachineCamera prepCamera;
+        private GameObject landminePreview;
 
         private void Awake()
         {
@@ -36,10 +38,14 @@ namespace HareAndTortoise
 
             mapMin = new Vector2(origin.x, origin.z);
             mapMax = new Vector2(origin.x + size.x, origin.z + size.z);
+
+            landminePreview = Instantiate(landminePreviewPrefab);
+            landminePreview.SetActive(false);
         }
         
         private void Update()
         {
+            UpdateLandminePreview();
             if (PauseController.IsPaused) return;
             if (RaceManager.Instance.IsPreParing == false) return;
             UpdateZoom();
@@ -79,7 +85,16 @@ namespace HareAndTortoise
             if (SimpleInput.GetMouseButtonDown(SimpleInput.MouseButton.Left) == false) return;
             // 준비 완료 버튼이나 HUD를 클릭할 때 지뢰까지 설치되지 않게 한다.
             if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
-            
+
+            Vector3 position = GetMouseGroundPosition();
+
+            if (RaceManager.Instance.TryUseItem(ItemType.Landmine) == false) return;
+            Instantiate(landminePrefab, position, Quaternion.identity);
+            SoundManager.Play(SoundEffect.LandminePlace);
+        }
+        
+        private Vector3 GetMouseGroundPosition()
+        {
             Vector2 mousePosition = SimpleInput.GetMousePosition();
 
             float mouseX = mousePosition.x / Screen.width;
@@ -93,10 +108,21 @@ namespace HareAndTortoise
             position.z += (mouseY - 0.5f) * halfHeight * 2f;
 
             position.y = terrain.SampleHeight(position) + terrain.GetPosition().y;
-
-            if (RaceManager.Instance.TryUseItem(ItemType.Landmine) == false) return;
-            Instantiate(landminePrefab, position, Quaternion.identity);
-            SoundManager.Play(SoundEffect.LandminePlace);
+            return position;
+        }
+        
+        // 지뢰를 놓을 수 있을 때 마우스 위치에 지뢰를 프리뷰로 보여준다
+        private void UpdateLandminePreview()
+        {
+            bool canShow = PauseController.IsPaused == false && // 일시정지 중이 아님
+                           RaceManager.Instance.IsPreParing && // 준비단계여야 함
+                           RaceManager.Instance.GetItemCount(ItemType.Landmine) > 0 && // 지뢰가 1개 이상 남아야 함
+                           (EventSystem.current == null ||
+                            EventSystem.current.IsPointerOverGameObject() == false);
+            landminePreview.SetActive(canShow);
+            if (canShow == false) return;
+            
+            landminePreview.transform.position = GetMouseGroundPosition();
         }
 
         private void UpdateZoom()

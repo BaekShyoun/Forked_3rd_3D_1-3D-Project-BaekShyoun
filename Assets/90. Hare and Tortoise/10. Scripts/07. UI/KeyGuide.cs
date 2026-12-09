@@ -49,6 +49,7 @@ namespace HareAndTortoise
         private void Update()
         {
             GuideState state = GetState();
+            
             if (state == currentState) return;
 
             currentState = state;
