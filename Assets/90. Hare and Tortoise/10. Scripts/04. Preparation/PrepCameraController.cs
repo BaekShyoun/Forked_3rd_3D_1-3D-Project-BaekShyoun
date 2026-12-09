@@ -23,11 +23,22 @@ namespace HareAndTortoise
         [SerializeField] private Terrain terrain;
         [SerializeField] private GameObject landminePrefab;
         [SerializeField] private GameObject landminePreviewPrefab;
+        [SerializeField] private float landmineHoverRadius = 0.3f;
+        [SerializeField] private float removeClickMaxMove = 5f;
         private Vector2 mapMin;
         private Vector2 mapMax;
 
         private CinemachineCamera prepCamera;
         private GameObject landminePreview;
+        private LandmineItem hoveredLandmine;
+        // 우클릭을 누른 순간의 마우스 화면 위치. 뗄 때 비교해서 클릭인지 드래그인지 가림
+        private Vector2 rightClickStartPosition;
+        
+        // 지뢰를 놓거나 철거할 수 있는 상태: 일시정지 아님 + 준비 단계 + 마우스가 UI 위가 아님
+        private bool CanEditLandmines =>
+            PauseController.IsPaused == false &&
+            RaceManager.Instance.IsPreParing &&
+            (EventSystem.current == null || EventSystem.current.IsPointerOverGameObject() == false);
 
         private void Awake()
         {
@@ -45,6 +56,7 @@ namespace HareAndTortoise
         
         private void Update()
         {
+            UpdateHoveredLandmine();
             UpdateLandminePreview();
             if (PauseController.IsPaused) return;
             if (RaceManager.Instance.IsPreParing == false) return;
@@ -52,6 +64,7 @@ namespace HareAndTortoise
             UpdateCameraMovement();
             MapPosition();
             PlaceLandmine();
+            RemoveLandmine();
         }
         
         public void FocusOnRacers()
@@ -79,17 +92,37 @@ namespace HareAndTortoise
             MapPosition();
         }
 
+        #region Landmine Method
 
         private void PlaceLandmine()
         {
             if (SimpleInput.GetMouseButtonDown(SimpleInput.MouseButton.Left) == false) return;
             // 준비 완료 버튼이나 HUD를 클릭할 때 지뢰까지 설치되지 않게 한다.
             if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
-
+            // 설치된 지뢰를 가리키고 있으면 겹쳐 설치하지 않는다.
+            if (hoveredLandmine != null) return;
+            
             Vector3 position = GetMouseGroundPosition();
 
             if (RaceManager.Instance.TryUseItem(ItemType.Landmine) == false) return;
             Instantiate(landminePrefab, position, Quaternion.identity);
+            SoundManager.Play(SoundEffect.LandminePlace);
+        }
+        
+        // 제자리에서 짧게 우클릭하면 가리키는 지뢰를 철거하고 개수를 돌려줌
+        private void RemoveLandmine()
+        {
+            if (SimpleInput.GetMouseButtonDown(SimpleInput.MouseButton.Right))
+                rightClickStartPosition = SimpleInput.GetMousePosition();
+
+            if (SimpleInput.GetMouseButtonUp(SimpleInput.MouseButton.Right) == false) return;
+            if (hoveredLandmine == null) return;
+            // 우클릭 드래그(맵 이동)였으면 철거하지 않는다.
+            if (Vector2.Distance(rightClickStartPosition, SimpleInput.GetMousePosition()) > removeClickMaxMove) return;
+
+            RaceManager.Instance.ReturnItem(ItemType.Landmine);
+            Destroy(hoveredLandmine.gameObject);
+            hoveredLandmine = null;
             SoundManager.Play(SoundEffect.LandminePlace);
         }
         
@@ -111,19 +144,52 @@ namespace HareAndTortoise
             return position;
         }
         
+        // 마우스 둘레에 있는 설치된 지뢰 중 가장 가까운 것을 찾음. 없으면 null
+        private LandmineItem FindLandmineUnderMouse()
+        {
+            Vector3 position = GetMouseGroundPosition();
+            Collider[] hits = Physics.OverlapSphere(position, landmineHoverRadius, ~0, QueryTriggerInteraction.Collide);
+
+            LandmineItem closest = null;
+            float closestDistance = float.MaxValue;
+            foreach (Collider hit in hits)
+            {
+                LandmineItem landmine = hit.GetComponent<LandmineItem>();
+                if (landmine == null) continue;
+
+                float distance = (landmine.transform.position - position).sqrMagnitude;
+                if (distance >= closestDistance) continue;
+
+                closest = landmine;
+                closestDistance = distance;
+            }
+            return closest;
+        }
+        
+        // 마우스 아래 지뢰를 붉게 강조. 대상이 바뀔 때만 켜고 끔
+        private void UpdateHoveredLandmine()
+        {
+            LandmineItem target = CanEditLandmines ? FindLandmineUnderMouse() : null;
+            if (target == hoveredLandmine) return;
+
+            if (hoveredLandmine != null) hoveredLandmine.SetHighlight(false);
+            hoveredLandmine = target;
+            if (hoveredLandmine != null) hoveredLandmine.SetHighlight(true);
+        }
+        
         // 지뢰를 놓을 수 있을 때 마우스 위치에 지뢰를 프리뷰로 보여준다
         private void UpdateLandminePreview()
         {
-            bool canShow = PauseController.IsPaused == false && // 일시정지 중이 아님
-                           RaceManager.Instance.IsPreParing && // 준비단계여야 함
+            bool canShow = CanEditLandmines &&
                            RaceManager.Instance.GetItemCount(ItemType.Landmine) > 0 && // 지뢰가 1개 이상 남아야 함
-                           (EventSystem.current == null ||
-                            EventSystem.current.IsPointerOverGameObject() == false);
+                           hoveredLandmine == null; // 철거할 지뢰를 가리키는 중이면 숨김
             landminePreview.SetActive(canShow);
             if (canShow == false) return;
             
             landminePreview.transform.position = GetMouseGroundPosition();
         }
+
+        #endregion
 
         private void UpdateZoom()
         {

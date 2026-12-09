@@ -203,6 +203,13 @@ namespace HareAndTortoise
             return true;
         }
 
+        public void ReturnItem(ItemType item)
+        {
+            if (IsItemAllowed(item) == false) return;
+            itemCounts[item]++;
+            itemUI.RefreshCounts();
+        }
+
         private void CheckStage()
         {
             switch (stageType)
