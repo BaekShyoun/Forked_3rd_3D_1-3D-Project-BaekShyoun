@@ -38,6 +38,16 @@ namespace HareAndTortoise
             mapMax = new Vector2(origin.x + size.x, origin.z + size.z);
         }
         
+        private void Update()
+        {
+            if (PauseController.IsPaused) return;
+            if (RaceManager.Instance.IsPreParing == false) return;
+            UpdateZoom();
+            UpdateCameraMovement();
+            MapPosition();
+            PlaceLandmine();
+        }
+        
         public void FocusOnRacers()
         {
             HareController hare = FindFirstObjectByType<HareController>();
@@ -63,14 +73,6 @@ namespace HareAndTortoise
             MapPosition();
         }
 
-        private void Update()
-        {
-            if (RaceManager.Instance.IsPreParing == false) return;
-            UpdateZoom();
-            UpdateCameraMovement();
-            MapPosition();
-            PlaceLandmine();
-        }
 
         private void PlaceLandmine()
         {

@@ -101,6 +101,7 @@ namespace HareAndTortoise
 
         private void Update()
         {
+            if (PauseController.IsPaused) return;
             LockCursor();
             UpdatePosition();
             UpdateAngle();
@@ -154,7 +155,7 @@ namespace HareAndTortoise
             if (isThrowing) return;
             // 토끼를 비추는 동안 화면 밖에서 시점이 돌아가지 않도록 막는다.
             if (IsWatchingHare) return;
-            Vector2 delta = SimpleInput.GetMouseDelta();
+            Vector2 delta = SimpleInput.GetMouseDelta() * GameSettings.MouseSensitivity;
             if (IsAiming)
             {
                 angleX = Mathf.Clamp(angleX - delta.y * aimSensitivity, aimPitchMin, aimPitchMax);

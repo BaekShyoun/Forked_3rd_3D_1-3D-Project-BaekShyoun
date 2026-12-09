@@ -288937,8 +288937,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HareAndTortoise.TortoiseCamera
   moveSpeed: 2
-  horizontalSensitivity: 1
-  verticalSensitivity: 1
+  horizontalSensitivity: 0.05
+  verticalSensitivity: 0.05
   lockOnSensitivity: 0.05
   pitchAngleMin: -5
   pitchAngleMax: 100
@@ -288948,7 +288948,7 @@ MonoBehaviour:
   trajectoryLine: {fileID: 3472393740082544524}
   trajectoryPointCount: 60
   trajectoryTimeStep: 0.1
-  aimSensitivity: 0.18
+  aimSensitivity: 0.018
   aimPitchMin: -35
   aimPitchMax: 65
   throwArcAngle: 10
@@ -293287,6 +293287,19 @@ Transform:
   - {fileID: 1779928299635903619}
   m_Father: {fileID: 2156805974219802949}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &8998000000000000002
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 41fca6cf9c1bea6438e318adb89e4726, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -293299,3 +293312,4 @@ SceneRoots:
   - {fileID: 8801000000000000020}
   - {fileID: 8140462722695235299}
   - {fileID: 8998000000000000001}
+  - {fileID: 8998000000000000002}

@@ -51,6 +51,11 @@ namespace HareAndTortoise
         [SerializeField, Range(0f, 1f)] private float effectsVolume = 0.7f;
         [SerializeField, Range(0f, 1f)] private float uiVolume = 0.5f;
         [SerializeField, Range(0f, 1f)] private float footstepsVolume = 0.35f;
+        
+        private float MusicVolume => musicVolume * GameSettings.MusicVolume;
+        private float EffectsVolume => effectsVolume * GameSettings.EffectsVolume;
+        private float UIVolume => uiVolume * GameSettings.EffectsVolume;
+        private float FootstepsVolume => footstepsVolume * GameSettings.EffectsVolume;
 
         private AudioSource musicSource;
         private AudioSource effectsSource;
@@ -76,6 +81,8 @@ namespace HareAndTortoise
             musicSource = CreateSource(true, 128);
             effectsSource = CreateSource(false, 96);
             uiSource = CreateSource(false, 64);
+            musicSource.ignoreListenerPause = true;
+            uiSource.ignoreListenerPause = true;
             hareFootstepsSource = CreateSource(true, 160);
             tortoiseFootstepsSource = CreateSource(true, 160);
             SceneManager.sceneLoaded += OnSceneLoaded;
@@ -115,7 +122,7 @@ namespace HareAndTortoise
             useHumanoid = race != null && race.CanAttack;
 
             AudioClip music;
-            musicSource.volume = musicVolume;
+            musicSource.volume = MusicVolume;
             if (scene.name == "90. Story") music = story;
             else if (race != null) music = useHumanoid ? raceDark : raceNormal;
             else music = SceneController.IsVillain ? titleDark : titleNormal;
@@ -137,11 +144,13 @@ namespace HareAndTortoise
         private void Update()
         {
             if (Instance != this) return;
-            musicSource.volume = musicVolume;
-            effectsSource.volume = effectsVolume;
-            uiSource.volume = uiVolume;
-            hareFootstepsSource.volume = footstepsVolume;
-            tortoiseFootstepsSource.volume = footstepsVolume;
+            AudioListener.volume = GameSettings.MasterVolume;
+            AudioListener.pause = PauseController.IsPaused;
+            musicSource.volume = MusicVolume;
+            effectsSource.volume = EffectsVolume;
+            uiSource.volume = UIVolume;
+            hareFootstepsSource.volume = FootstepsVolume;
+            tortoiseFootstepsSource.volume = FootstepsVolume;
 
             bool canPlaySteps = race != null && race.IsRaceFinished == false;
             UpdateFootsteps(hareFootstepsSource,
@@ -194,7 +203,7 @@ namespace HareAndTortoise
             bool isUI = effect == SoundEffect.UIClick || effect == SoundEffect.DialogueNext ||
                         effect == SoundEffect.ItemUnavailable;
             AudioSource source = isUI ? Instance.uiSource : Instance.effectsSource;
-            source.volume = isUI ? Instance.uiVolume : Instance.effectsVolume;
+            source.volume = isUI ? Instance.UIVolume : Instance.EffectsVolume;
             source.PlayOneShot(clip);
         }
 
@@ -207,7 +216,7 @@ namespace HareAndTortoise
             AudioClip clip = success ? Instance.victory : Instance.defeat;
             if (clip != null)
             {
-                Instance.uiSource.volume = Instance.uiVolume;
+                Instance.uiSource.volume = Instance.UIVolume;
                 Instance.uiSource.PlayOneShot(clip);
             }
         }

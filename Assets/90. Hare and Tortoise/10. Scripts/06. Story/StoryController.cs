@@ -114,6 +114,7 @@ namespace HareAndTortoise
 
         private void Update()
         {
+            if (PauseController.IsMenuOpen) return;
             if (Keyboard.current != null && Keyboard.current.enterKey.wasPressedThisFrame)
                 NextLine();
         }

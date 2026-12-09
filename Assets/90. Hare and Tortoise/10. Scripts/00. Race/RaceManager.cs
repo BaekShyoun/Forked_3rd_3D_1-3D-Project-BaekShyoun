@@ -55,6 +55,7 @@ namespace HareAndTortoise
         
         [Header("ItemUI")]
         [SerializeField] private UIController itemUI;
+        public UIController ItemUI => itemUI;
 
         public bool IsRaceFinished => canDecideWinner;
         public bool CanSkipPreparation => HasPreparation && IsPreParing &&
@@ -174,6 +175,7 @@ namespace HareAndTortoise
 
         private void Update()
         {
+            if (PauseController.IsPaused) return;
             if (HasPreparation == false && SimpleInput.GetKeyDown(Key.Enter)) RequestToStart();
             
             // 이건 진짜 임시. 대충 초기화 로직임
