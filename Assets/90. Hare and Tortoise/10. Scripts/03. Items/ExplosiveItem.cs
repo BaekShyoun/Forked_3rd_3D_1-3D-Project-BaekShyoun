@@ -9,6 +9,7 @@ namespace HareAndTortoise
         [SerializeField] private float explosionEffectLifetime = 5f;
         [SerializeField] private AudioClip explosionSound;
         [SerializeField, Range(0f, 1f)] private float explosionVolume = 1f;
+        [SerializeField] private float explosionRadius = 5f;
 
         private bool hasExploded;
         private CinemachineImpulseSource impulseSource;
@@ -45,6 +46,19 @@ namespace HareAndTortoise
             impulseSource.GenerateImpulse(
                     new Vector3(Random.value < 0.5f? -1:1, 1, 0));
             Destroy(gameObject);
+        }
+        
+        // 폭발 범위 안에 있는 토끼를 찾는다. 없으면 null
+        protected HareController FindHareInRange()
+        {
+            Collider[] hits = Physics.OverlapSphere(transform.position, explosionRadius);
+            foreach (Collider hit in hits)
+            {
+                HareController hare = hit.GetComponent<HareController>();
+                if (hare != null) return hare;
+            }
+
+            return null;
         }
     }
 }

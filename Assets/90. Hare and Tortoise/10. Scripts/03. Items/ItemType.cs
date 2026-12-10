@@ -6,5 +6,6 @@
     {
         Grenade,
         Landmine,
+        GrenadeLauncher,
     }
 }
