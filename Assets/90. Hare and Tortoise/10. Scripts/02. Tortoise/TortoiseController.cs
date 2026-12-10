@@ -1,12 +1,11 @@
 using Study.Utilities;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using Unity.Cinemachine;
 using Cursor = UnityEngine.Cursor;
 
 namespace HareAndTortoise
 {
-    public class TortoiseController : MonoBehaviour
+    public partial class TortoiseController : MonoBehaviour
     {
         private static readonly int Speed = Animator.StringToHash("Speed");
         private static readonly int Throw = Animator.StringToHash("Throw");
@@ -21,40 +20,7 @@ namespace HareAndTortoise
         [SerializeField] private float pitchAngleMin;
         [SerializeField] private float pitchAngleMax;
 
-        [Header("Grenade Settings")] 
-        [SerializeField] private GameObject grenadePrefab;
-        [SerializeField] private Transform grenadeHoldPoint;
-        [SerializeField] private float throwSpeed = 16f;
-        private GameObject heldGrenade;
-        private bool isThrowing;
         public bool IsMoving { get; private set; }
-        
-        [Header("Trajectory Settings")]
-        [SerializeField] private LineRenderer trajectoryLine;
-        [SerializeField] private int trajectoryPointCount = 60;
-        [SerializeField] private float trajectoryTimeStep = 0.1f;
-
-        [Header("Aim Settings")]
-        [SerializeField] private float aimSensitivity = 0.18f;
-        [SerializeField] private float aimPitchMin = -35f;
-        [SerializeField] private float aimPitchMax = 65f;
-        [SerializeField] private float throwArcAngle = 10f;
-        [SerializeField] private float aimCameraDistance = 2.2f;
-        [SerializeField] private float aimCameraHeight = 1.4f;
-        [SerializeField] private float aimShoulderOffset = 0.65f;
-        [SerializeField] private float aimFieldOfView = 45f;
-        [SerializeField] private float aimCameraBlendSpeed = 10f;
-        [SerializeField] private float grenadePreviewRadius = 0.05f;
-        private Vector3 defaultPivotLocalPosition;
-        private CinemachineCamera playCamera;
-        private float defaultFieldOfView;
-        private readonly RaycastHit[] worldHits = new RaycastHit[32];
-
-        private Vector3 aimTarget;
-        private bool isAimValid;
-        private float previewFlightTime;
-        private Vector3 pendingAimTarget;
-        private float pendingFlightTime;
 
         public bool IsAiming => 
             RaceManager.Instance.CanAttack && RaceManager.Instance.canStartTortoise && heldGrenade != null
@@ -63,24 +29,10 @@ namespace HareAndTortoise
         // 토끼 비행 카메라가 화면을 차지하는 동안(전환 블렌드 포함)에는 거북이 조작을 멈춘다.
         private bool IsWatchingHare => hareFlightCamera != null && hareFlightCamera.IsShowingHare;
         
-        [Header("Landing Circle Settings")]
-        [SerializeField] private LineRenderer landingCircle;
-        [SerializeField] private float landingCircleRadius = 0.5f;
-        [SerializeField] private int landingCirclePointCount = 40;
-        
         [Header("Ref")]
         [SerializeField] private Transform cameraPivot;
         [SerializeField] private Transform cameraTransform;
         [SerializeField] private float distance = 4f; // radius. 공전 궤도의 크기
-
-        [Header("Stage1 Route Settings")]
-        [SerializeField] private Transform outlineWaypoints;
-        [SerializeField] private float checkpointRadius = 2f;
-        [SerializeField] private int waypointIndex;
-
-        public bool HasRoute => outlineWaypoints != null && outlineWaypoints.childCount > 0;
-        public bool HasDoneRoute => HasRoute && waypointIndex >= outlineWaypoints.childCount;
-        
         
         // 입력 회전량들을 모아둘겁니다
         private float angleX = 0.0f;
@@ -125,29 +77,6 @@ namespace HareAndTortoise
             UpdateCameraRotation();
             DrawTrajectory();
         }
-        
-        # region Stage1 전용 메서드
-
-        public void PlaceAtSpawn(Transform spawnPoint)
-        {
-            transform.SetPositionAndRotation(spawnPoint.position, spawnPoint.rotation);
-            angleY=spawnPoint.eulerAngles.y;
-            cameraPivot.rotation = Quaternion.Euler(angleX, angleY, 0f);
-        }
-
-        private void CheckStageRoute()
-        {
-            if (HasDoneRoute) return;
-            Transform target = outlineWaypoints.GetChild(waypointIndex);
-            Vector3 offset = transform.position - target.position;
-            offset.y = 0f;
-            if (offset.sqrMagnitude <= checkpointRadius * checkpointRadius)
-            {
-                waypointIndex++;
-            }
-        }
-        
-        # endregion
 
         private void UpdateAngle()
         {
@@ -168,13 +97,6 @@ namespace HareAndTortoise
             angleY += SimpleInput.GetMouseButton(SimpleInput.MouseButton.Right)
                 ? (delta.x * horizontalSensitivity) * lockOnSensitivity : (delta.x * horizontalSensitivity);
             angleX = Mathf.Clamp(angleX, pitchAngleMin, pitchAngleMax);
-        }
-
-        private void UpdateAimTarget()
-        {
-            isAimValid = false;
-            if (IsAiming == false || isThrowing) return;
-            isAimValid = TraceTrajectory(heldGrenade.transform.position, CalculateAimVelocity(), false);
         }
         
         private void UpdatePosition()
@@ -205,35 +127,6 @@ namespace HareAndTortoise
             Quaternion targetRotation = Quaternion.LookRotation(moveVector);
             transform.rotation = targetRotation;
         }
-
-        private void UpdateCameraRotation()
-        {
-            if (RaceManager.Instance.canStartTortoise == false) return;
-
-            bool aiming = IsAiming || isThrowing;
-            float blend = 1f - Mathf.Exp(-(aiming ? aimCameraBlendSpeed : 5f) * Time.deltaTime);
-            Vector3 focus = aiming
-                ? transform.position + Vector3.up * aimCameraHeight
-                : transform.TransformPoint(defaultPivotLocalPosition);
-            cameraPivot.position = Vector3.Lerp(cameraPivot.position, focus, blend);
-            // 조준 회전은 마우스와 즉시 일치시키고 위치·확대만 부드럽게 전환한다.
-            cameraPivot.rotation = Quaternion.Euler(angleX, angleY, 0f);
-            distance = Mathf.Lerp(distance, aiming ? aimCameraDistance : 4f, blend);
-            Vector3 cameraPosition = new Vector3(aiming ? aimShoulderOffset : 1.5f, 0f, -distance);
-            Vector3 localPosition = Vector3.Lerp(cameraTransform.localPosition, cameraPosition, blend);
-            Vector3 desiredPosition = cameraPivot.TransformPoint(localPosition);
-            if (aiming && TryHitWorld(cameraPivot.position, desiredPosition, 0.2f, out RaycastHit cameraHit))
-                desiredPosition = cameraHit.point + cameraHit.normal * 0.22f;
-            cameraTransform.position = desiredPosition;
-
-            if (playCamera != null)
-            {
-                LensSettings lens = playCamera.Lens;
-                lens.FieldOfView = Mathf.Lerp(lens.FieldOfView,
-                    aiming ? aimFieldOfView : defaultFieldOfView, blend);
-                playCamera.Lens = lens;
-            }
-        }
         
         private void LockCursor()
         {
@@ -243,192 +136,6 @@ namespace HareAndTortoise
             Cursor.visible = showCursor;
             Cursor.lockState = showCursor ? CursorLockMode.None : CursorLockMode.Locked;
         }
-
-        # region 수류탄 로직
-        
-        // 수류탄 조준
-        private void AimGrenade()
-        {
-            if (isThrowing) return;
-            
-            if (RaceManager.Instance.CanAttack == false) return;
-            if (RaceManager.Instance.canStartTortoise == false) return;
-            // 토끼를 비추는 동안에는 수류탄 꺼내기·집어넣기와 투척을 받지 않는다.
-            if (IsWatchingHare) return;
-            if (SimpleInput.GetMouseButton(SimpleInput.MouseButton.Right) == false) return;
-            if (SimpleInput.GetKeyDown(Key.F))
-            {
-                if (heldGrenade == null)
-                {
-                    if (RaceManager.Instance.GetItemCount(ItemType.Grenade) <= 0)
-                    {
-                        SoundManager.Play(SoundEffect.ItemUnavailable);
-                        return;
-                    }
-                    heldGrenade = Instantiate(grenadePrefab, grenadeHoldPoint, false);
-                    SoundManager.Play(SoundEffect.GrenadeEquip);
-
-                    heldGrenade.transform.localPosition = Vector3.zero;
-                    heldGrenade.transform.localRotation = Quaternion.identity;
-                }
-                else
-                {
-                    Destroy(heldGrenade);
-                    heldGrenade = null;
-                }
-            }
-
-            if (heldGrenade != null && SimpleInput.GetMouseButtonDown(SimpleInput.MouseButton.Left))
-            {
-                // 클릭한 프레임의 방향으로 한 번 더 판정하고, 평소 미리보기는 LateUpdate에서만 계산한다.
-                UpdateAimTarget();
-                ThrowGrenade();
-            }
-        }
-
-        private Vector3 CalculateAimVelocity()
-        {
-            // 카메라의 상하 각도에 약간의 투척 각도를 더하고, 던지는 힘은 일정하게 유지한다.
-            float pitch = Mathf.Clamp(angleX, aimPitchMin, aimPitchMax) - throwArcAngle;
-            return Quaternion.Euler(pitch, angleY, 0f) * Vector3.forward * throwSpeed;
-        }
-        
-        // 수류탄 발사
-        private void ThrowGrenade()
-        {
-            if (isThrowing || heldGrenade == null || isAimValid == false) return;
-            if (RaceManager.Instance.TryUseItem(ItemType.Grenade) == false) return;
-
-            // 손을 놓기 전까지 움직이므로 클릭 시점의 착지 위치와 도달 시간을 보관한다.
-            pendingAimTarget = aimTarget;
-            pendingFlightTime = Mathf.Max(0.05f, previewFlightTime);
-            isThrowing = true;
-            animator.SetTrigger(Throw);
-        }
-        
-        public void ReleaseGrenade()
-        {
-            if (isThrowing == false || heldGrenade == null) return;
-
-            GameObject grenade = heldGrenade;
-            heldGrenade = null;
-
-            grenade.transform.SetParent(null, true);
-
-            Rigidbody rBody = grenade.GetComponent<Rigidbody>();
-            rBody.isKinematic = false;
-
-            Collider[] colliders = grenade.GetComponentsInChildren<Collider>();
-            for (int i = 0; i < colliders.Length; i++)
-            {
-                colliders[i].enabled = true;
-            }
-
-            // 실제 손 위치에서 출발하되, 클릭할 때 표시한 지점에 같은 시간으로 도착한다.
-            Vector3 velocity = (pendingAimTarget - grenade.transform.position) / pendingFlightTime
-                - Physics.gravity * (0.5f * pendingFlightTime);
-            rBody.linearVelocity = velocity;
-            SoundManager.Play(SoundEffect.GrenadeThrow);
-
-            isThrowing = false;
-        }
-        
-        # endregion
-        
-        # region 포물선 그리기
-        private void DrawTrajectory()
-        {
-            if (RaceManager.Instance.CanAttack == false) return;
-            trajectoryLine.positionCount = 0;
-            landingCircle.positionCount = 0;
-            if (IsAiming == false || isThrowing) return;
-            isAimValid = TraceTrajectory(heldGrenade.transform.position, CalculateAimVelocity(), true);
-        }
-
-        // 미리보기와 클릭 판정에서 같은 계산을 사용하고, 첫 충돌 지점까지만 표시한다.
-        private bool TraceTrajectory(Vector3 startPosition, Vector3 velocity, bool draw)
-        {
-            int count = Mathf.Max(2, trajectoryPointCount);
-            float step = Mathf.Max(0.01f, trajectoryTimeStep);
-            if (draw) trajectoryLine.positionCount = count;
-            if (draw) trajectoryLine.SetPosition(0, startPosition);
-
-            Vector3 previousPoint = startPosition;
-
-            for (int i = 1; i < count; i++)
-            {
-                float time = i * step;
-
-                Vector3 point =
-                    startPosition +
-                    velocity * time +
-                    Physics.gravity * (0.5f * time * time);
-
-                Vector3 segment = point - previousPoint;
-                if (TryHitWorld(previousPoint, point, grenadePreviewRadius, out RaycastHit hit))
-                {
-                    // 충돌 순간 수류탄의 중심 위치를 보관해 발사 계산에 사용한다.
-                    float fraction = segment.magnitude > 0.0001f
-                        ? Mathf.Clamp01(hit.distance / segment.magnitude) : 0f;
-                    aimTarget = Vector3.Lerp(previousPoint, point, fraction);
-                    previewFlightTime = (i - 1 + fraction) * step;
-                    if (draw)
-                    {
-                        trajectoryLine.SetPosition(i, aimTarget);
-                        trajectoryLine.positionCount = i + 1;
-                        if (hit.normal.y > 0.5f) DrawLandingCircle(hit.point);
-                    }
-                    return true;
-                }
-
-                if (draw) trajectoryLine.SetPosition(i, point);
-                previousPoint = point;
-            }
-            return false;
-        }
-
-        private bool TryHitWorld(Vector3 from, Vector3 to, float radius, out RaycastHit nearest)
-        {
-            nearest = default;
-            Vector3 segment = to - from;
-            float length = segment.magnitude;
-            if (length < 0.0001f) return false;
-            int count = Physics.SphereCastNonAlloc(from, Mathf.Max(0.01f, radius), segment / length,
-                worldHits, length, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
-            float nearestDistance = float.MaxValue;
-            bool found = false;
-            for (int i = 0; i < count; i++)
-            {
-                if (worldHits[i].collider.transform.IsChildOf(transform)) continue;
-                if (worldHits[i].distance >= nearestDistance) continue;
-                nearest = worldHits[i];
-                nearestDistance = nearest.distance;
-                found = true;
-            }
-            return found;
-        }
-        
-        private void DrawLandingCircle(Vector3 center)
-        {
-            landingCircle.positionCount = landingCirclePointCount;
-
-            for (int i = 0; i < landingCirclePointCount; i++)
-            {
-                float angle = i * Mathf.PI * 2f / landingCirclePointCount;
-
-                Vector3 offset = new Vector3(
-                    Mathf.Cos(angle),
-                    0f,
-                    Mathf.Sin(angle)) * landingCircleRadius;
-
-                // 바닥과 겹쳐 깜빡이지 않도록 조금 위에 표시
-                Vector3 point = center + offset + Vector3.up * 0.03f;
-
-                landingCircle.SetPosition(i, point);
-            }
-        }
-        # endregion
-        
     }
 }
 
