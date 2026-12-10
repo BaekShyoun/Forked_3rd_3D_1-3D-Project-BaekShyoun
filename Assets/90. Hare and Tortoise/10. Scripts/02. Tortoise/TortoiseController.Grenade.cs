@@ -1,6 +1,5 @@
 ﻿using Study.Utilities;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace HareAndTortoise
 {
@@ -11,7 +10,7 @@ namespace HareAndTortoise
         [SerializeField] private GameObject grenadePrefab;
         [SerializeField] private Transform grenadeHoldPoint;
         [SerializeField] private float throwSpeed = 16f;
-        private GameObject heldGrenade;
+        private GameObject heldItem;
         private bool isThrowing;
         private Vector3 pendingAimTarget;
         private float pendingFlightTime;
@@ -22,35 +21,15 @@ namespace HareAndTortoise
         private void AimGrenade()
         {
             if (isThrowing) return;
-            
+
             if (RaceManager.Instance.CanAttack == false) return;
             if (RaceManager.Instance.canStartTortoise == false) return;
-            // 토끼를 비추는 동안에는 수류탄 꺼내기·집어넣기와 투척을 받지 않는다.
+            // 토끼를 비추는 동안에는 투척을 받지 않는다.
             if (IsWatchingHare) return;
             if (SimpleInput.GetMouseButton(SimpleInput.MouseButton.Right) == false) return;
-            if (SimpleInput.GetKeyDown(Key.F))
-            {
-                if (heldGrenade == null)
-                {
-                    if (RaceManager.Instance.GetItemCount(ItemType.Grenade) <= 0)
-                    {
-                        SoundManager.Play(SoundEffect.ItemUnavailable);
-                        return;
-                    }
-                    heldGrenade = Instantiate(grenadePrefab, grenadeHoldPoint, false);
-                    SoundManager.Play(SoundEffect.GrenadeEquip);
 
-                    heldGrenade.transform.localPosition = Vector3.zero;
-                    heldGrenade.transform.localRotation = Quaternion.identity;
-                }
-                else
-                {
-                    Destroy(heldGrenade);
-                    heldGrenade = null;
-                }
-            }
-
-            if (heldGrenade != null && SimpleInput.GetMouseButtonDown(SimpleInput.MouseButton.Left))
+            if (heldItem != null && selectedWeapon == ItemType.Grenade
+                                 && SimpleInput.GetMouseButtonDown(SimpleInput.MouseButton.Left))
             {
                 // 클릭한 프레임의 방향으로 한 번 더 판정하고, 평소 미리보기는 LateUpdate에서만 계산한다.
                 UpdateAimTarget();
@@ -64,11 +43,11 @@ namespace HareAndTortoise
             float pitch = Mathf.Clamp(angleX, aimPitchMin, aimPitchMax) - throwArcAngle;
             return Quaternion.Euler(pitch, angleY, 0f) * Vector3.forward * throwSpeed;
         }
-        
+
         // 수류탄 발사
         private void ThrowGrenade()
         {
-            if (isThrowing || heldGrenade == null || isAimValid == false) return;
+            if (isThrowing || heldItem == null || isAimValid == false) return;
             if (RaceManager.Instance.TryUseItem(ItemType.Grenade) == false) return;
 
             // 손을 놓기 전까지 움직이므로 클릭 시점의 착지 위치와 도달 시간을 보관한다.
@@ -80,10 +59,10 @@ namespace HareAndTortoise
         
         public void ReleaseGrenade()
         {
-            if (isThrowing == false || heldGrenade == null) return;
+            if (isThrowing == false || heldItem == null) return;
 
-            GameObject grenade = heldGrenade;
-            heldGrenade = null;
+            GameObject grenade = heldItem;
+            heldItem = null;
 
             grenade.transform.SetParent(null, true);
 

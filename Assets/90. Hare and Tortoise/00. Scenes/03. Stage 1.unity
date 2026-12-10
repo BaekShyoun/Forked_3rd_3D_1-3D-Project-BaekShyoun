@@ -288967,6 +288967,11 @@ MonoBehaviour:
   outlineWaypoints: {fileID: 8804000000000000003}
   checkpointRadius: 10
   waypointIndex: 0
+  launcherPrefab: {fileID: 4730000000000000001, guid: 1ddccec129ff6eb2bf7bcfde4a116b32, type: 3}
+  shellPrefab: {fileID: 4740000000000000001, guid: b7c231d8015a0bdc2821d538603103e8, type: 3}
+  shellSpeed: 25
+  fireCooldown: 0.5
+  wheelSwitchDelay: 0.2
 --- !u!4 &5920591302557555469
 Transform:
   m_ObjectHideFlags: 0

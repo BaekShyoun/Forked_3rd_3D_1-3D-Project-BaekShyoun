@@ -23,7 +23,7 @@ namespace HareAndTortoise
         public bool IsMoving { get; private set; }
 
         public bool IsAiming => 
-            RaceManager.Instance.CanAttack && RaceManager.Instance.canStartTortoise && heldGrenade != null
+            RaceManager.Instance.CanAttack && RaceManager.Instance.canStartTortoise && heldItem != null
             && SimpleInput.GetMouseButton(SimpleInput.MouseButton.Right) && IsWatchingHare == false;
 
         // 토끼 비행 카메라가 화면을 차지하는 동안(전환 블렌드 포함)에는 거북이 조작을 멈춘다.
@@ -61,6 +61,9 @@ namespace HareAndTortoise
             // 조준 중에는 이동 방향과 관계없이 상체가 겨누는 방향을 향한다.
             if (IsAiming || isThrowing) transform.rotation = Quaternion.Euler(0f, angleY, 0f);
 
+            // 무기 고르기
+            HandleWeaponInput();
+            
             // 조준 및 발사
             AimGrenade();
 

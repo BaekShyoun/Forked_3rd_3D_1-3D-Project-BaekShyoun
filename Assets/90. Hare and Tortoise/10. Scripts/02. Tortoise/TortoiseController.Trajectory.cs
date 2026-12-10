@@ -25,7 +25,7 @@ namespace HareAndTortoise
         {
             isAimValid = false;
             if (IsAiming == false || isThrowing) return;
-            isAimValid = TraceTrajectory(heldGrenade.transform.position, CalculateAimVelocity(), false);
+            isAimValid = TraceTrajectory(heldItem.transform.position, CalculateAimVelocity(), false);
         }
         
         # region 포물선 그리기
@@ -35,7 +35,7 @@ namespace HareAndTortoise
             trajectoryLine.positionCount = 0;
             landingCircle.positionCount = 0;
             if (IsAiming == false || isThrowing) return;
-            isAimValid = TraceTrajectory(heldGrenade.transform.position, CalculateAimVelocity(), true);
+            isAimValid = TraceTrajectory(heldItem.transform.position, CalculateAimVelocity(), true);
         }
 
         // 미리보기와 클릭 판정에서 같은 계산을 사용하고, 첫 충돌 지점까지만 표시한다.

@@ -177,10 +177,6 @@ namespace HareAndTortoise
         {
             if (PauseController.IsPaused) return;
             if (HasPreparation == false && SimpleInput.GetKeyDown(Key.Enter)) RequestToStart();
-            
-            // 이건 진짜 임시. 대충 초기화 로직임
-            if (SimpleInput.GetKeyDown(Key.Digit0)) SceneManager.LoadScene(0);
-            if (SimpleInput.GetKeyDown(Key.Digit1)) SceneManager.LoadScene(1);
         }
 
         // 이 스테이지에서 쓸 수 있는 아이템인가
