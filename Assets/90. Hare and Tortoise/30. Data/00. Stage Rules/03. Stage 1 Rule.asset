@@ -18,6 +18,8 @@ MonoBehaviour:
     count: 7
   - item: 1
     count: 2
+  - item: 2
+    count: 3
   hareSpeed: 5
   wakeUpDuration: 5
   returnSearchRange: 8
