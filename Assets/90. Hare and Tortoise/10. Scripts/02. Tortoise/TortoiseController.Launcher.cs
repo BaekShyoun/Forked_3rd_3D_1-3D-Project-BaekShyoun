@@ -65,5 +65,34 @@ namespace HareAndTortoise
                 nextWheelTime = Time.time + wheelSwitchDelay;
             }
         }
+        
+        // 유탄 발사 속도. 수류탄과 같은 조준 각도를 쓰고, 속도만 유탄 값으로 바꾼다.
+        private Vector3 CalculateLauncherVelocity()
+        {
+            float pitch = Mathf.Clamp(angleX, aimPitchMin, aimPitchMax) - throwArcAngle;
+            return Quaternion.Euler(pitch, angleY, 0f) * Vector3.forward * shellSpeed;
+        }
+
+// 우클릭 조준 중 좌클릭하면 총구에서 유탄을 쏜다.
+        private void FireLauncher()
+        {
+            if (IsAiming == false) return;
+            if (selectedWeapon != ItemType.GrenadeLauncher) return;
+            if (SimpleInput.GetMouseButtonDown(SimpleInput.MouseButton.Left) == false) return;
+            if (Time.time < nextFireTime) return;
+            if (RaceManager.Instance.TryUseItem(ItemType.GrenadeLauncher) == false) return;
+
+            Transform muzzle = heldItem.transform.Find("Muzzle");
+            GameObject shell = Instantiate(shellPrefab, muzzle.position, muzzle.rotation);
+
+            // 쏘자마자 거북이 몸에 닿아 터지지 않게 한다.
+            Collider shellCollider = shell.GetComponent<Collider>();
+            foreach (Collider bodyCollider in GetComponentsInChildren<Collider>())
+                Physics.IgnoreCollision(shellCollider, bodyCollider);
+
+            shell.GetComponent<Rigidbody>().linearVelocity = CalculateLauncherVelocity();
+            nextFireTime = Time.time + fireCooldown;
+            SoundManager.Play(SoundEffect.GrenadeThrow);
+        }
     }
 }

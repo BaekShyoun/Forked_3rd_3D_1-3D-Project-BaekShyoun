@@ -66,6 +66,7 @@ namespace HareAndTortoise
             
             // 조준 및 발사
             AimGrenade();
+            FireLauncher();
 
             // 공격 가능한 씬에서만 조준 상태에 맞춰 상체 준비 자세를 유지한다.
             if (RaceManager.Instance.CanAttack)
