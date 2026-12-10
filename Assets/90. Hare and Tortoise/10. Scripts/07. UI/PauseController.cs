@@ -1,6 +1,7 @@
 ﻿using System;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using Study.Utilities;
@@ -18,7 +19,13 @@ namespace HareAndTortoise
         [SerializeField] private GameObject dim;
         [SerializeField] private GameObject pauseIcon;
         [SerializeField] private GameObject settingsPanel;
-        
+
+        [Header("Return to Stage Select")]
+        [SerializeField] private Button stageSelectButton;
+        [SerializeField] private GameObject confirmDialog;
+        [SerializeField] private Button confirmYesButton;
+        [SerializeField] private Button confirmNoButton;
+
         private CancellationTokenSource resumeCancellation;
 
         private bool IsOpen => settingsPanel.activeSelf;
@@ -31,13 +38,18 @@ namespace HareAndTortoise
         {
             settingsButton.onClick.AddListener(Open);
             closeButton.onClick.AddListener(Close);
+            stageSelectButton.onClick.AddListener(OpenConfirm);
+            confirmYesButton.onClick.AddListener(ReturnToStageSelect);
+            confirmNoButton.onClick.AddListener(CloseConfirm);
         }
 
         // ESC 하나로 열고 닫는다. 3·2·1 도중에 누르면 IsOpen이 false라 다시 열린다.
+        // 확인 창이 떠 있으면 확인 창만 닫는다.
         private void Update()
         {
             if (SimpleInput.GetKeyDown(Key.Escape) == false) return;
-            if (IsOpen) Close();
+            if (confirmDialog.activeSelf) CloseConfirm();
+            else if (IsOpen) Close();
             else Open();
         }
 
@@ -58,6 +70,9 @@ namespace HareAndTortoise
             settingsPanel.SetActive(true);
             IsMenuOpen = true;
             settingsButton.gameObject.SetActive(false);
+            // 경주 씬(튜토리얼·스테이지)에서만 스테이지 선택으로 돌아가는 버튼을 보인다.
+            stageSelectButton.gameObject.SetActive(RaceManager.Instance != null);
+            confirmDialog.SetActive(false);
 
             if (pause)
             {
@@ -71,6 +86,7 @@ namespace HareAndTortoise
 
         private void Close()
         {
+            confirmDialog.SetActive(false);
             dim.SetActive(false);
             pauseIcon.SetActive(false);
             settingsPanel.SetActive(false);
@@ -83,6 +99,26 @@ namespace HareAndTortoise
             if (RaceManager.Instance.canStartTortoise)
                 ResumeAfterCountdown().Forget();
             else Resume();
+        }
+
+        private void OpenConfirm()
+        {
+            confirmDialog.SetActive(true);
+        }
+
+        private void CloseConfirm()
+        {
+            confirmDialog.SetActive(false);
+        }
+
+        // 경주를 버리고 스테이지 선택 화면으로 간다. 멈춰 둔 시간은 먼저 되돌린다.
+        private void ReturnToStageSelect()
+        {
+            CancelResume();
+            GameSettings.Save();
+            Resume();
+            IsMenuOpen = false;
+            SceneManager.LoadScene("70. Stage");
         }
 
         private void Resume()
