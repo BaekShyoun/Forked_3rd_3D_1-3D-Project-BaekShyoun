@@ -7,5 +7,6 @@
         Grenade,
         Landmine,
         GrenadeLauncher,
+        BananaPeel,
     }
 }
