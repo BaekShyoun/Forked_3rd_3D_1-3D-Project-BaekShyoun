@@ -287546,6 +287546,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a79524b0a3034e3e80ef604139588127, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HareAndTortoise.UIController
+--- !u!114 &3796231105532009333 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8999900000000000003, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
+  m_PrefabInstance: {fileID: 3796231105532009329}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e101e86476874bb9baf73ea54f634bd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HareAndTortoise.LauncherSight
 --- !u!1 &3870605087576322602
 GameObject:
   m_ObjectHideFlags: 0
@@ -288972,6 +288983,7 @@ MonoBehaviour:
   shellSpeed: 25
   fireCooldown: 0.5
   wheelSwitchDelay: 0.2
+  launcherSight: {fileID: 3796231105532009333}
 --- !u!4 &5920591302557555469
 Transform:
   m_ObjectHideFlags: 0

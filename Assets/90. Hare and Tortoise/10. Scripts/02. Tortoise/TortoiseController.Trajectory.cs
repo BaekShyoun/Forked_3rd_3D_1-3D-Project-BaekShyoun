@@ -34,7 +34,8 @@ namespace HareAndTortoise
             if (RaceManager.Instance.CanAttack == false) return;
             trajectoryLine.positionCount = 0;
             landingCircle.positionCount = 0;
-            if (IsAiming == false || isThrowing) return;
+            // 발사기는 포물선 대신 사다리 조준선(UpdateLauncherSight)으로 보여 준다.
+            if (IsAiming == false || isThrowing || selectedWeapon != ItemType.Grenade) return;
             isAimValid = TraceTrajectory(heldItem.transform.position, CalculateAimVelocity(), true);
         }
 

@@ -57,6 +57,7 @@ namespace HareAndTortoise
             LockCursor();
             UpdatePosition();
             UpdateAngle();
+            RecoverRecoil();
 
             // 조준 중에는 이동 방향과 관계없이 상체가 겨누는 방향을 향한다.
             if (IsAiming || isThrowing) transform.rotation = Quaternion.Euler(0f, angleY, 0f);
@@ -80,6 +81,7 @@ namespace HareAndTortoise
         {
             UpdateCameraRotation();
             DrawTrajectory();
+            UpdateLauncherSight();
         }
 
         private void UpdateAngle()

@@ -15,6 +15,19 @@ namespace HareAndTortoise
         [SerializeField] private GameObject inventoryImage;
         [SerializeField] private GameObject grenadeCounter;
         [SerializeField] private TMP_Text grenadeCounterText;
+        [SerializeField] private Image counterIcon;
+        [SerializeField] private Sprite grenadeIcon;
+        [SerializeField] private Sprite launcherIcon;
+        [Header("Launcher Slot")]
+        [SerializeField] private Image launcherSlotBackground;
+        [SerializeField] private Image launcherSlotIcon;
+        [SerializeField] private TMP_Text launcherSlotLabel;
+        [SerializeField] private TMP_Text launcherCountText;
+        [SerializeField] private Color launcherSlotIconColor = new Color(0.878f, 0.694f, 0.416f);
+        [SerializeField] private Color launcherSlotBackgroundColor = new Color(0.192f, 0.294f, 0.239f);
+        [SerializeField] private Color launcherCountColor = new Color(0.957f, 0.925f, 0.839f);
+        // 두 자리 수(20)가 "발사기" 라벨에 붙지 않게 숫자를 조금 작게 쓴다.
+        [SerializeField] private float launcherCountFontSize = 20f;
         [SerializeField] private GameObject resultImage;
         [SerializeField] private GameObject resultBackdrop;
         [SerializeField] private TMP_Text resultText;
@@ -25,9 +38,12 @@ namespace HareAndTortoise
         [SerializeField] private TMP_Text tutorialSubtitleText;
         private CancellationTokenSource subtitleCancellation;
         private int displayedPreparationSeconds = -1;
+        // 경주 중 작은 수량 표시가 보여 주는 무기. 거북이가 무기를 고를 때 바꾼다.
+        private ItemType counterWeapon = ItemType.Grenade;
 
         private void Start()
         {
+            UnlockLauncherSlot();
             RefreshCounts();
             resultImage.SetActive(false);
             resultBackdrop.SetActive(false);
@@ -37,7 +53,7 @@ namespace HareAndTortoise
         
         private void LateUpdate()
         {
-            // 준비 단계에는 큰 인벤토리, 경주 중에는 수류탄 수량만 작게 상시 표시한다.
+            // 준비 단계에는 큰 인벤토리, 경주 중에는 고른 무기의 수량만 작게 상시 표시한다.
             bool showInventory = RaceManager.Instance.CanAttack && RaceManager.Instance.IsPreParing;
             if (inventoryImage.activeSelf != showInventory) inventoryImage.SetActive(showInventory);
 
@@ -73,8 +89,30 @@ namespace HareAndTortoise
         public void RefreshCounts()
         {
             grenadeCountText.text = $"{RaceManager.Instance.GetItemCount(ItemType.Grenade)}";
-            grenadeCounterText.text = grenadeCountText.text;
+            grenadeCounterText.text = $"{RaceManager.Instance.GetItemCount(counterWeapon)}";
             landmineCountText.text = $"{RaceManager.Instance.GetItemCount(ItemType.Landmine)}";
+            if (RaceManager.Instance.IsItemAllowed(ItemType.GrenadeLauncher))
+                launcherCountText.text = $"{RaceManager.Instance.GetItemCount(ItemType.GrenadeLauncher)}";
+        }
+
+        // 규칙에 유탄 발사기가 있는 스테이지에서만 잠김 칸을 발사기 칸으로 바꾼다.
+        private void UnlockLauncherSlot()
+        {
+            if (RaceManager.Instance.IsItemAllowed(ItemType.GrenadeLauncher) == false) return;
+            launcherSlotBackground.color = launcherSlotBackgroundColor;
+            launcherSlotIcon.sprite = launcherIcon;
+            launcherSlotIcon.color = launcherSlotIconColor;
+            launcherSlotLabel.text = "발사기";
+            launcherCountText.color = launcherCountColor;
+            launcherCountText.fontSize = launcherCountFontSize;
+        }
+
+        // 작은 수량 표시를 고른 무기(수류탄·유탄 발사기)의 그림과 남은 개수로 바꾼다.
+        public void ShowCounterWeapon(ItemType weapon)
+        {
+            counterWeapon = weapon;
+            counterIcon.sprite = weapon == ItemType.GrenadeLauncher ? launcherIcon : grenadeIcon;
+            RefreshCounts();
         }
         
         public void ShowResult(string message)

@@ -13,6 +13,7 @@ namespace HareAndTortoise
         [SerializeField] private float shellSpeed = 25f;
         [SerializeField] private float fireCooldown = 0.5f;
         [SerializeField] private float wheelSwitchDelay = 0.2f;
+        [SerializeField] private LauncherSight launcherSight;
         
         private ItemType selectedWeapon = ItemType.Grenade;
         private float nextFireTime;
@@ -42,6 +43,7 @@ namespace HareAndTortoise
             heldItem.transform.localPosition = Vector3.zero;
             heldItem.transform.localRotation = Quaternion.identity;
             selectedWeapon = weapon;
+            RaceManager.Instance.ItemUI.ShowCounterWeapon(weapon);
             SoundManager.Play(SoundEffect.GrenadeEquip);
         }
         
@@ -73,7 +75,7 @@ namespace HareAndTortoise
             return Quaternion.Euler(pitch, angleY, 0f) * Vector3.forward * shellSpeed;
         }
 
-// 우클릭 조준 중 좌클릭하면 총구에서 유탄을 쏜다.
+        // 우클릭 조준 중 좌클릭하면 총구에서 유탄을 쏜다.
         private void FireLauncher()
         {
             if (IsAiming == false) return;
@@ -93,6 +95,24 @@ namespace HareAndTortoise
             shell.GetComponent<Rigidbody>().linearVelocity = CalculateLauncherVelocity();
             nextFireTime = Time.time + fireCooldown;
             SoundManager.Play(SoundEffect.GrenadeThrow);
+            PlayRecoil(heldItem.GetComponent<WeaponRecoil>());
+        }
+
+        private void UpdateLauncherSight()
+        {
+            if (launcherSight == null) return;
+            if (IsAiming == false || selectedWeapon != ItemType.GrenadeLauncher)
+            {
+                launcherSight.Hide();
+                return;
+            }
+
+            Vector3 muzzle = heldItem.transform.Find("Muzzle").position;
+            bool hasLanding = TraceTrajectory(muzzle,
+                CalculateLauncherVelocity(), false);
+            Vector3 flat = aimTarget - transform.position;
+            flat.y = 0f;
+            launcherSight.Show(hasLanding, aimTarget, flat.magnitude);
         }
     }
 }
