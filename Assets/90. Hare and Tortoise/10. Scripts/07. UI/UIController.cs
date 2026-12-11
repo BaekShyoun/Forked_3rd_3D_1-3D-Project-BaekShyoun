@@ -3,6 +3,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using System;
+using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 
@@ -10,56 +12,68 @@ namespace HareAndTortoise
 {
     public class UIController : MonoBehaviour
     {
-        [SerializeField] private TMP_Text grenadeCountText;
-        [SerializeField] private TMP_Text landmineCountText;
-        [SerializeField] private GameObject inventoryImage;
-        [SerializeField] private GameObject grenadeCounter;
-        [SerializeField] private TMP_Text grenadeCounterText;
-        [SerializeField] private Image counterIcon;
+        // 아이템 바 칸 하나를 이루는 그림과 글자
+        [Serializable]
+        private class ItemSlotView
+        {
+            public Image background;
+            public Image icon;
+            public TMP_Text countText;
+            public TMP_Text keyText;
+            public Outline selectOutline; // 고른 칸에 켜는 금색 테두리
+        }
+
+        [Header("Item Bar")]
+        [SerializeField] private GameObject itemBar;
+        [SerializeField] private ItemSlotView[] itemSlots;
+        [SerializeField] private Button leftArrowButton;
+        [SerializeField] private Button rightArrowButton;
+        [SerializeField] private TMP_Text itemNameText;
+        [Header("Item Icons")]
         [SerializeField] private Sprite grenadeIcon;
+        [SerializeField] private Sprite landmineIcon;
         [SerializeField] private Sprite launcherIcon;
-        [Header("Launcher Slot")]
-        [SerializeField] private Image launcherSlotBackground;
-        [SerializeField] private Image launcherSlotIcon;
-        [SerializeField] private TMP_Text launcherSlotLabel;
-        [SerializeField] private TMP_Text launcherCountText;
-        [SerializeField] private Color launcherSlotIconColor = new Color(0.878f, 0.694f, 0.416f);
-        [SerializeField] private Color launcherSlotBackgroundColor = new Color(0.192f, 0.294f, 0.239f);
-        [SerializeField] private Color launcherCountColor = new Color(0.957f, 0.925f, 0.839f);
-        // 두 자리 수(20)가 "발사기" 라벨에 붙지 않게 숫자를 조금 작게 쓴다.
-        [SerializeField] private float launcherCountFontSize = 20f;
+        [SerializeField] private Sprite bananaIcon;
+        [SerializeField] private Sprite lockIcon;
+        [Header("Item Slot Colors")]
+        [SerializeField] private Color itemIconColor = new Color(0.878f, 0.694f, 0.416f);
+        [SerializeField] private Color itemSlotColor = new Color(0.192f, 0.294f, 0.239f);
+        [SerializeField] private Color lockIconColor = new Color(0.4f, 0.482f, 0.408f);
+        [SerializeField] private Color lockSlotColor = new Color(0.149f, 0.224f, 0.184f);
+        [Header("Result")]
         [SerializeField] private GameObject resultImage;
         [SerializeField] private GameObject resultBackdrop;
         [SerializeField] private TMP_Text resultText;
+        [Header("Preparation")]
         [SerializeField] private Button readySkipButton;
         [SerializeField] private TMP_Text preparationTimeText;
+        [Header("Race")]
         [SerializeField] private TMP_Text raceText;
         [SerializeField] private GameObject tutorialSubtitlePanel;
         [SerializeField] private TMP_Text tutorialSubtitleText;
         private CancellationTokenSource subtitleCancellation;
         private int displayedPreparationSeconds = -1;
-        // 경주 중 작은 수량 표시가 보여 주는 무기. 거북이가 무기를 고를 때 바꾼다.
-        private ItemType counterWeapon = ItemType.Grenade;
+
+        // 지금 바에 보여 주는 단계와 그 단계의 아이템(칸 순서대로)
+        private ItemPhase? shownPhase;
+        private List<ItemType> slotItems = new List<ItemType>();
+        // 바의 맨 왼쪽 칸에 보이는 아이템 번호. 화살표로 한 칸씩 민다.
+        private int firstVisibleSlot;
+        // 단계별로 마지막에 고른 아이템. 고른 적이 없으면 그 단계의 첫 아이템
+        private readonly Dictionary<ItemPhase, ItemType> selectedItems = new Dictionary<ItemPhase, ItemType>();
 
         private void Start()
         {
-            UnlockLauncherSlot();
-            RefreshCounts();
             resultImage.SetActive(false);
             resultBackdrop.SetActive(false);
             readySkipButton.gameObject.SetActive(RaceManager.Instance.CanSkipPreparation);
             RefreshPreparationTime();
+            UpdateItemBar();
         }
         
         private void LateUpdate()
         {
-            // 준비 단계에는 큰 인벤토리, 경주 중에는 고른 무기의 수량만 작게 상시 표시한다.
-            bool showInventory = RaceManager.Instance.CanAttack && RaceManager.Instance.IsPreParing;
-            if (inventoryImage.activeSelf != showInventory) inventoryImage.SetActive(showInventory);
-
-            bool showGrenadeCounter = RaceManager.Instance.CanAttack && RaceManager.Instance.IsPreParing == false
-                && RaceManager.Instance.IsRaceFinished == false;
-            if (grenadeCounter.activeSelf != showGrenadeCounter) grenadeCounter.SetActive(showGrenadeCounter);
+            UpdateItemBar();
 
             bool showReady = RaceManager.Instance.CanSkipPreparation;
             if (readySkipButton.gameObject.activeSelf != showReady)
@@ -86,34 +100,123 @@ namespace HareAndTortoise
             raceText.gameObject.SetActive(show);
         }
 
+        #region Item Bar
+
+        // 공격할 수 있는 스테이지에서 결과가 나오기 전까지 바를 보여 주고,
+        // 준비 단계 ↔ 경주 중이 바뀌면 그 단계의 아이템으로 다시 채운다.
+        private void UpdateItemBar()
+        {
+            bool showBar = RaceManager.Instance.CanAttack && RaceManager.Instance.IsRaceFinished == false;
+            if (itemBar.activeSelf != showBar) itemBar.SetActive(showBar);
+
+            ItemPhase phase = RaceManager.Instance.IsPreParing ? ItemPhase.Preparation : ItemPhase.Race;
+            if (shownPhase == phase) return;
+
+            shownPhase = phase;
+            slotItems = RaceManager.Instance.GetSlotItems(phase);
+            firstVisibleSlot = 0;
+            ScrollToSelected();
+            RefreshItemBar();
+        }
+
+        // 아이템 수가 바뀔 때(사용·철거) RaceManager가 부른다.
         public void RefreshCounts()
         {
-            grenadeCountText.text = $"{RaceManager.Instance.GetItemCount(ItemType.Grenade)}";
-            grenadeCounterText.text = $"{RaceManager.Instance.GetItemCount(counterWeapon)}";
-            landmineCountText.text = $"{RaceManager.Instance.GetItemCount(ItemType.Landmine)}";
-            if (RaceManager.Instance.IsItemAllowed(ItemType.GrenadeLauncher))
-                launcherCountText.text = $"{RaceManager.Instance.GetItemCount(ItemType.GrenadeLauncher)}";
+            if (shownPhase == null) return;
+            RefreshItemBar();
         }
 
-        // 규칙에 유탄 발사기가 있는 스테이지에서만 잠김 칸을 발사기 칸으로 바꾼다.
-        private void UnlockLauncherSlot()
+        // 준비 단계(설치 아이템)와 경주 중(무기)에서 고른 아이템을 기억하고 그 칸을 강조한다.
+        public void ShowSelectedItem(ItemPhase phase, ItemType item)
         {
-            if (RaceManager.Instance.IsItemAllowed(ItemType.GrenadeLauncher) == false) return;
-            launcherSlotBackground.color = launcherSlotBackgroundColor;
-            launcherSlotIcon.sprite = launcherIcon;
-            launcherSlotIcon.color = launcherSlotIconColor;
-            launcherSlotLabel.text = "발사기";
-            launcherCountText.color = launcherCountColor;
-            launcherCountText.fontSize = launcherCountFontSize;
+            selectedItems[phase] = item;
+            if (shownPhase != phase) return;
+            ScrollToSelected();
+            RefreshItemBar();
         }
 
-        // 작은 수량 표시를 고른 무기(수류탄·유탄 발사기)의 그림과 남은 개수로 바꾼다.
-        public void ShowCounterWeapon(ItemType weapon)
+        // ◀ 버튼: 바를 한 칸 왼쪽으로 민다.
+        public void OnItemBarLeft() => ScrollItemBar(-1);
+
+        // ▶ 버튼: 바를 한 칸 오른쪽으로 민다.
+        public void OnItemBarRight() => ScrollItemBar(1);
+
+        private void ScrollItemBar(int direction)
         {
-            counterWeapon = weapon;
-            counterIcon.sprite = weapon == ItemType.GrenadeLauncher ? launcherIcon : grenadeIcon;
-            RefreshCounts();
+            int next = Mathf.Clamp(firstVisibleSlot + direction, 0, MaxFirstVisibleSlot);
+            if (next == firstVisibleSlot) return;
+            firstVisibleSlot = next;
+            RefreshItemBar();
+            SoundManager.Play(SoundEffect.UIClick);
         }
+
+        // 아이템이 칸 수보다 많을 때만 0보다 커진다.
+        private int MaxFirstVisibleSlot => Mathf.Max(0, slotItems.Count - itemSlots.Length);
+
+        // 이 단계에서 고른 아이템의 칸 번호. 고른 적이 없거나 바에 없으면 첫 칸(아이템이 없으면 -1)
+        private int GetSelectedSlot()
+        {
+            if (shownPhase != null && selectedItems.TryGetValue(shownPhase.Value, out ItemType item))
+            {
+                int slot = slotItems.IndexOf(item);
+                if (slot >= 0) return slot;
+            }
+            return slotItems.Count > 0 ? 0 : -1;
+        }
+
+        // 고른 칸이 화면 밖에 있으면 보이도록 바를 민다.
+        private void ScrollToSelected()
+        {
+            int selected = GetSelectedSlot();
+            if (selected < 0) return;
+            if (selected < firstVisibleSlot) firstVisibleSlot = selected;
+            else if (selected >= firstVisibleSlot + itemSlots.Length)
+                firstVisibleSlot = selected - itemSlots.Length + 1;
+        }
+
+        // 보이는 칸 7개를 아이템 칸 또는 자물쇠 칸으로 다시 그린다.
+        private void RefreshItemBar()
+        {
+            int selected = GetSelectedSlot();
+            for (int i = 0; i < itemSlots.Length; i++)
+            {
+                int slot = firstVisibleSlot + i;
+                ItemSlotView view = itemSlots[i];
+                bool hasItem = slot < slotItems.Count;
+
+                view.background.color = hasItem ? itemSlotColor : lockSlotColor;
+                view.icon.sprite = hasItem ? GetItemIcon(slotItems[slot]) : lockIcon;
+                view.icon.color = hasItem ? itemIconColor : lockIconColor;
+                view.countText.text = hasItem ? $"{RaceManager.Instance.GetItemCount(slotItems[slot])}" : "";
+                view.keyText.text = hasItem ? ItemSlotOrder.GetKeyLabel(slot) : "";
+                view.selectOutline.enabled = hasItem && slot == selected;
+            }
+
+            itemNameText.text = selected >= 0 ? GetItemName(slotItems[selected]) : "";
+            // 아이템이 칸을 다 채우지 못하면 두 화살표 모두 어둡게 꺼진다.
+            leftArrowButton.interactable = firstVisibleSlot > 0;
+            rightArrowButton.interactable = firstVisibleSlot < MaxFirstVisibleSlot;
+        }
+
+        private Sprite GetItemIcon(ItemType item) => item switch
+        {
+            ItemType.Grenade => grenadeIcon,
+            ItemType.Landmine => landmineIcon,
+            ItemType.GrenadeLauncher => launcherIcon,
+            ItemType.BananaPeel => bananaIcon,
+            _ => lockIcon,
+        };
+
+        private string GetItemName(ItemType item) => item switch
+        {
+            ItemType.Grenade => "수류탄",
+            ItemType.Landmine => "지뢰",
+            ItemType.GrenadeLauncher => "유탄 발사기",
+            ItemType.BananaPeel => "바나나 껍질",
+            _ => "",
+        };
+
+        #endregion
         
         public void ShowResult(string message)
         {

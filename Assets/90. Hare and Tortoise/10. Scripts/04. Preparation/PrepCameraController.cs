@@ -2,7 +2,7 @@ using Study.Utilities;
 using UnityEngine;
 using Unity.Cinemachine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
+using System.Collections.Generic;
 
 namespace HareAndTortoise
 {
@@ -34,6 +34,8 @@ namespace HareAndTortoise
         private GameObject landminePreview;
         private GameObject bananaPeelPreview;
         private PlaceableItem hoveredItem;
+        // 준비 단계 아이템 바의 칸 순서대로 놓인 설치 아이템
+        private List<ItemType> placeItems;
         // 준비 단계에서 지금 고른 설치 아이템
         private ItemType selectedPlaceItem = ItemType.Landmine;
         // 우클릭을 누른 순간의 마우스 화면 위치. 뗄 때 비교해서 클릭인지 드래그인지 가림
@@ -57,6 +59,14 @@ namespace HareAndTortoise
 
             landminePreview = CreatePreview(landminePreviewPrefab);
             bananaPeelPreview = CreatePreview(bananaPeelPreviewPrefab);
+        }
+
+        private void Start()
+        {
+            // 처음에는 아이템 바의 첫 칸을 고른 상태로 시작
+            placeItems = RaceManager.Instance.GetSlotItems(ItemPhase.Preparation);
+            if (placeItems.Count > 0) selectedPlaceItem = placeItems[0];
+            RaceManager.Instance.ItemUI.ShowSelectedItem(ItemPhase.Preparation, selectedPlaceItem);
         }
         
         private void Update()
@@ -135,16 +145,16 @@ namespace HareAndTortoise
                 return;
             }
             selectedPlaceItem = item;
+            RaceManager.Instance.ItemUI.ShowSelectedItem(ItemPhase.Preparation, item);
             SoundManager.Play(SoundEffect.UIClick);
         }
 
-        // 1: 지뢰, 2: 바나나 껍질
+        // 칸 번호 키(1~9, 0)로 아이템 바의 그 칸 아이템을 고른다. 자물쇠 칸이면 무시
         private void HandlePlaceItemInput()
         {
-            if(SimpleInput.GetKeyDown(Key.Digit1))
-                SelectPlaceItem(ItemType.Landmine);
-            else if (SimpleInput.GetKeyDown(Key.Digit2))
-                SelectPlaceItem(ItemType.BananaPeel);
+            int slot = ItemSlotOrder.GetPressedSlot();
+            if (slot < 0 || slot >= placeItems.Count) return;
+            SelectPlaceItem(placeItems[slot]);
         }
         
         // 좌클릭한 땅 위치에 고른 아이템을 설치하고 개수를 하나 줄임

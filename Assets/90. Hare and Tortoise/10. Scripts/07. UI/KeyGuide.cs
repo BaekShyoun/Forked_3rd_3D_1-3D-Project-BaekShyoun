@@ -33,9 +33,10 @@ namespace HareAndTortoise
             string race = Line("WASD", "이동") + "\n" + Line("마우스", "시점") + "\n" + Line("우클릭", "천천히 보기");
             return state switch
             {
-                GuideState.Preparation => Line("우클릭 드래그", "맵 이동") + "\n" + Line("휠", "확대·축소") + "\n" + Line("좌클릭", "지뢰 설치") + "\n" + Line("지뢰에 우클릭", "철거"),
+                // 숫자 키는 아이템 바 칸의 오른쪽 아래 번호를 따른다.
+                GuideState.Preparation => Line("우클릭 드래그", "맵 이동") + "\n" + Line("휠", "확대·축소") + "\n" + Line("숫자 키", "아이템 고르기") + "\n" + Line("좌클릭", "아이템 설치") + "\n" + Line("아이템에 우클릭", "철거"),
                 GuideState.Race => race,
-                GuideState.RaceWithGrenade => race + "\n" + Line("우클릭 + F", "수류탄 들기·넣기") + "\n" + Line("우클릭 + 좌클릭", "던지기"),
+                GuideState.RaceWithGrenade => race + "\n" + Line("숫자 키 · F", "무기 들기·넣기") + "\n" + Line("휠", "무기 바꾸기") + "\n" + Line("우클릭 + 좌클릭", "던지기·쏘기"),
                 _ => string.Empty,
             };
         }

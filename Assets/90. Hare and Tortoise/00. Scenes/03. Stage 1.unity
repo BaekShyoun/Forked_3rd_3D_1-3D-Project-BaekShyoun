@@ -287448,14 +287448,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3074889852888795922, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
-      propertyPath: grenadeCountText
-      value: 
-      objectReference: {fileID: 3796231105532009330}
-    - target: {fileID: 3074889852888795922, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
-      propertyPath: landmineCountText
-      value: 
-      objectReference: {fileID: 3796231105532009331}
     - target: {fileID: 3478102651571039529, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4292275444
@@ -287468,41 +287460,13 @@ PrefabInstance:
       propertyPath: m_fontColor32.rgba
       value: 4292275444
       objectReference: {fileID: 0}
-    - target: {fileID: 4838642776592316957, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4292275444
-      objectReference: {fileID: 0}
     - target: {fileID: 5075869088210967559, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4280692764
       objectReference: {fileID: 0}
-    - target: {fileID: 5164210811606883659, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4292275444
-      objectReference: {fileID: 0}
-    - target: {fileID: 5700612212025965839, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4285182432
-      objectReference: {fileID: 0}
-    - target: {fileID: 5848544633090856797, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4288787365
-      objectReference: {fileID: 0}
     - target: {fileID: 7663568526895098352, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
       propertyPath: m_Name
       value: TotalUI
-      objectReference: {fileID: 0}
-    - target: {fileID: 8999600000000000008, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4288787365
-      objectReference: {fileID: 0}
-    - target: {fileID: 8999600000000000016, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4288787365
-      objectReference: {fileID: 0}
-    - target: {fileID: 8999600000000000024, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4288787365
       objectReference: {fileID: 0}
     - target: {fileID: 8999600000000000032, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
       propertyPath: m_fontColor32.rgba
@@ -287513,28 +287477,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
---- !u!114 &3796231105532009330 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5164210811606883659, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
-  m_PrefabInstance: {fileID: 3796231105532009329}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
---- !u!114 &3796231105532009331 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4838642776592316957, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}
-  m_PrefabInstance: {fileID: 3796231105532009329}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!114 &3796231105532009332 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3074889852888795922, guid: bd31627ea1bbc0d49a815d3d39a6196a, type: 3}

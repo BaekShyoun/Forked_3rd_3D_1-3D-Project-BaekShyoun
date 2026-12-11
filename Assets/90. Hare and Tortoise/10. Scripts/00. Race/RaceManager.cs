@@ -206,6 +206,18 @@ namespace HareAndTortoise
             itemUI.RefreshCounts();
         }
 
+        // 이 단계의 아이템 바에 들어갈 아이템(이 스테이지에서 허용된 것만, 칸 순서대로).
+        // 다 쓴 아이템도 칸에 남겨서 플레이 중에 키 번호가 당겨지지 않게 한다.
+        public List<ItemType> GetSlotItems(ItemPhase phase)
+        {
+            List<ItemType> slotItems = new List<ItemType>();
+            foreach (ItemType item in ItemSlotOrder.GetDefaultOrder(phase))
+            {
+                if (IsItemAllowed(item)) slotItems.Add(item);
+            }
+            return slotItems;
+        }
+
         private void CheckStage()
         {
             switch (stageType)

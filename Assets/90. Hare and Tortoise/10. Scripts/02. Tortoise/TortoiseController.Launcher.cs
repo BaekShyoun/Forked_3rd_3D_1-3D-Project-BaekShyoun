@@ -1,6 +1,7 @@
 ﻿using Study.Utilities;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
 
 namespace HareAndTortoise
 {
@@ -16,6 +17,8 @@ namespace HareAndTortoise
         [SerializeField] private LauncherSight launcherSight;
         
         private ItemType selectedWeapon = ItemType.Grenade;
+        // 경주 중 아이템 바의 칸 순서대로 놓인 무기
+        private List<ItemType> weapons;
         private float nextFireTime;
         private float nextWheelTime;
 
@@ -43,26 +46,45 @@ namespace HareAndTortoise
             heldItem.transform.localPosition = Vector3.zero;
             heldItem.transform.localRotation = Quaternion.identity;
             selectedWeapon = weapon;
-            RaceManager.Instance.ItemUI.ShowCounterWeapon(weapon);
+            RaceManager.Instance.ItemUI.ShowSelectedItem(ItemPhase.Race, weapon);
             SoundManager.Play(SoundEffect.GrenadeEquip);
         }
         
-        // 1·2·F·휠로 무기 고르기. 우클릭 없이 동작한다.
+        // 경주 중 아이템 바의 무기 목록을 받고, 처음에는 첫 칸 무기를 고른 상태로 둔다.
+        private void SetUpWeapons()
+        {
+            weapons = RaceManager.Instance.GetSlotItems(ItemPhase.Race);
+            if (weapons.Count > 0) selectedWeapon = weapons[0];
+            RaceManager.Instance.ItemUI.ShowSelectedItem(ItemPhase.Race, selectedWeapon);
+        }
+
+        // 칸 번호 키(1~9, 0)·F·휠로 무기 고르기. 우클릭 없이 동작한다.
         private void HandleWeaponInput()
         {
             if (isThrowing) return;
             if (RaceManager.Instance.CanAttack == false) return;
             if (RaceManager.Instance.canStartTortoise == false) return;
             if (IsWatchingHare) return;
+            if (weapons == null) SetUpWeapons();
+            if (weapons.Count == 0) return;
 
-            if (SimpleInput.GetKeyDown(Key.Digit1)) EquipWeapon(ItemType.Grenade);
-            else if (SimpleInput.GetKeyDown(Key.Digit2)) EquipWeapon(ItemType.GrenadeLauncher);
+            int slot = ItemSlotOrder.GetPressedSlot();
+            if (slot >= 0)
+            {
+                // 자물쇠 칸의 키는 무시
+                if (slot < weapons.Count) EquipWeapon(weapons[slot]);
+            }
             else if (SimpleInput.GetKeyDown(Key.F)) EquipWeapon(selectedWeapon);
             else if (SimpleInput.GetMouseScrollDelta() != 0f && Time.time >= nextWheelTime)
             {
-                // 빈손이면 마지막 무기를 꺼내고, 들고 있으면 다른 무기로 바꾼다.
-                ItemType target = heldItem == null ? selectedWeapon
-                    : selectedWeapon == ItemType.Grenade ? ItemType.GrenadeLauncher : ItemType.Grenade;
+                // 빈손이면 마지막 무기를 꺼내고, 들고 있으면 휠 방향으로 다음 칸 무기로 바꾼다.
+                ItemType target = selectedWeapon;
+                if (heldItem != null)
+                {
+                    int step = SimpleInput.GetMouseScrollDelta() < 0f ? 1 : -1;
+                    int current = Mathf.Max(0, weapons.IndexOf(selectedWeapon));
+                    target = weapons[(current + step + weapons.Count) % weapons.Count];
+                }
                 EquipWeapon(target);
                 nextWheelTime = Time.time + wheelSwitchDelay;
             }
