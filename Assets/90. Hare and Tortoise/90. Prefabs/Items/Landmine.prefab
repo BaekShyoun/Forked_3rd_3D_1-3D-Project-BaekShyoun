@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 3578643936941399228}
   - component: {fileID: 506145954314725551}
   - component: {fileID: -4290188900816768138}
+  - component: {fileID: 8457293016483920571}
   m_Layer: 0
   m_Name: Landmine
   m_TagString: Untagged
@@ -184,3 +185,17 @@ MonoBehaviour:
     DissipationDistance: 100
     PropagationSpeed: 343
   DefaultVelocity: {x: 0, y: -1, z: 0}
+--- !u!114 &8457293016483920571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6666970248652088232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cde082a2a5af48ecae95eae40104c241, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HareAndTortoise.PlaceableItem
+  type: 1
+  highlightMaterial: {fileID: 2100000, guid: a7aa5519bf954facb79012665a5caf5f, type: 2}

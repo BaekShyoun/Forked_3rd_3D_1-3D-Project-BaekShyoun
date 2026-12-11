@@ -290877,6 +290877,8 @@ MonoBehaviour:
   terrain: {fileID: 981207912}
   landminePrefab: {fileID: 6666970248652088232, guid: 8ebf8f8bd7ddcad40b5bb4f0e0f5b089, type: 3}
   landminePreviewPrefab: {fileID: 6666970248652088232, guid: c3be8f9c5c86468c966ce3cd85a41da7, type: 3}
+  bananaPeelPrefab: {fileID: 4750000000000000001, guid: 9a6fe0c62d4f4de9abc73ca0ef3edc96, type: 3}
+  bananaPeelPreviewPrefab: {fileID: 4750000000000000001, guid: bfb1e752e796497d9a55575e589bbad8, type: 3}
 --- !u!1 &8801000000000000019
 GameObject:
   m_ObjectHideFlags: 0
