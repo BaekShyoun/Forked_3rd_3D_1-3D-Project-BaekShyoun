@@ -15,8 +15,9 @@ namespace HareAndTortoise
         public void ApplyKnockback(Vector3 explosionPosition)
         {
             if (RaceManager.Instance.CanAttack == false) return;
-            if (state == HareState.Sleeping || state == HareState.Attacked ||
-                state == HareState.GettingUp) return;
+            // 자는 중(나무 낮잠·당근)에도 맞는다. 낮잠은 Tutorial B에만 있고 거기선 공격이 꺼져 있다.
+            if (state == HareState.Attacked || state == HareState.GettingUp) return;
+            ReleaseCarrot();
             
             // 날아가기 직전 위치
             if (state == HareState.ToGoal)

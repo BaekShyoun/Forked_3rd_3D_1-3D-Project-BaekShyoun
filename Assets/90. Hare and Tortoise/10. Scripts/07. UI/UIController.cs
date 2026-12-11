@@ -34,6 +34,7 @@ namespace HareAndTortoise
         [SerializeField] private Sprite landmineIcon;
         [SerializeField] private Sprite launcherIcon;
         [SerializeField] private Sprite bananaIcon;
+        [SerializeField] private Sprite carrotIcon;
         [SerializeField] private Sprite lockIcon;
         [Header("Item Slot Colors")]
         [SerializeField] private Color itemIconColor = new Color(0.878f, 0.694f, 0.416f);
@@ -204,6 +205,7 @@ namespace HareAndTortoise
             ItemType.Landmine => landmineIcon,
             ItemType.GrenadeLauncher => launcherIcon,
             ItemType.BananaPeel => bananaIcon,
+            ItemType.Carrot => carrotIcon,
             _ => lockIcon,
         };
 
@@ -213,6 +215,7 @@ namespace HareAndTortoise
             ItemType.Landmine => "지뢰",
             ItemType.GrenadeLauncher => "유탄 발사기",
             ItemType.BananaPeel => "바나나 껍질",
+            ItemType.Carrot => "수상한 당근",
             _ => "",
         };
 

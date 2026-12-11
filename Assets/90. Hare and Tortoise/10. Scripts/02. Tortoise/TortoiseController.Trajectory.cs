@@ -35,7 +35,7 @@ namespace HareAndTortoise
             trajectoryLine.positionCount = 0;
             landingCircle.positionCount = 0;
             // 발사기는 포물선 대신 사다리 조준선(UpdateLauncherSight)으로 보여 준다.
-            if (IsAiming == false || isThrowing || selectedWeapon != ItemType.Grenade) return;
+            if (IsAiming == false || isThrowing || IsThrowable(selectedWeapon) == false) return;
             isAimValid = TraceTrajectory(heldItem.transform.position, CalculateAimVelocity(), true);
         }
 
@@ -70,7 +70,7 @@ namespace HareAndTortoise
                     {
                         trajectoryLine.SetPosition(i, aimTarget);
                         trajectoryLine.positionCount = i + 1;
-                        if (hit.normal.y > 0.5f) DrawLandingCircle(hit.point);
+                        if (hit.normal.y > 0.5f) DrawLandingCircle(hit.point, GetLandingCircleRadius());
                     }
                     return true;
                 }
@@ -102,7 +102,15 @@ namespace HareAndTortoise
             return found;
         }
         
-        private void DrawLandingCircle(Vector3 center)
+        // 수상한 당근은 착지 원을 유인 범위 크기로 그려 어디에 떨어뜨려야 토끼가 걸릴지 보여 준다.
+        private float GetLandingCircleRadius()
+        {
+            if (selectedWeapon == ItemType.Carrot && heldItem != null &&
+                heldItem.TryGetComponent(out CarrotItem carrot)) return carrot.LureRadius;
+            return landingCircleRadius;
+        }
+
+        private void DrawLandingCircle(Vector3 center, float radius)
         {
             landingCircle.positionCount = landingCirclePointCount;
 
@@ -113,7 +121,7 @@ namespace HareAndTortoise
                 Vector3 offset = new Vector3(
                     Mathf.Cos(angle),
                     0f,
-                    Mathf.Sin(angle)) * landingCircleRadius;
+                    Mathf.Sin(angle)) * radius;
 
                 // 바닥과 겹쳐 깜빡이지 않도록 조금 위에 표시
                 Vector3 point = center + offset + Vector3.up * 0.03f;

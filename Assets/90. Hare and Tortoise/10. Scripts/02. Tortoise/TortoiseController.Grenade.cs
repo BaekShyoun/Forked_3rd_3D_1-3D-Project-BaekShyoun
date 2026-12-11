@@ -8,6 +8,7 @@ namespace HareAndTortoise
     {
         [Header("Grenade Settings")] 
         [SerializeField] private GameObject grenadePrefab;
+        [SerializeField] private GameObject carrotPrefab; // 수상한 당근. 수류탄과 같은 방식으로 던진다.
         [SerializeField] private Transform grenadeHoldPoint;
         [SerializeField] private float throwSpeed = 16f;
         private GameObject heldItem;
@@ -16,6 +17,10 @@ namespace HareAndTortoise
         private float pendingFlightTime;
         
         # region 수류탄 로직
+
+        // 손으로 던지는 아이템(포물선 조준·던지기 동작을 같이 씀)
+        private static bool IsThrowable(ItemType item)
+            => item == ItemType.Grenade || item == ItemType.Carrot;
         
         // 수류탄 조준
         private void AimGrenade()
@@ -28,7 +33,7 @@ namespace HareAndTortoise
             if (IsWatchingHare) return;
             if (SimpleInput.GetMouseButton(SimpleInput.MouseButton.Right) == false) return;
 
-            if (heldItem != null && selectedWeapon == ItemType.Grenade
+            if (heldItem != null && IsThrowable(selectedWeapon)
                                  && SimpleInput.GetMouseButtonDown(SimpleInput.MouseButton.Left))
             {
                 // 클릭한 프레임의 방향으로 한 번 더 판정하고, 평소 미리보기는 LateUpdate에서만 계산한다.
@@ -48,7 +53,7 @@ namespace HareAndTortoise
         private void ThrowGrenade()
         {
             if (isThrowing || heldItem == null || isAimValid == false) return;
-            if (RaceManager.Instance.TryUseItem(ItemType.Grenade) == false) return;
+            if (RaceManager.Instance.TryUseItem(selectedWeapon) == false) return;
 
             // 손을 놓기 전까지 움직이므로 클릭 시점의 착지 위치와 도달 시간을 보관한다.
             pendingAimTarget = aimTarget;

@@ -288896,6 +288896,7 @@ MonoBehaviour:
   pitchAngleMin: -5
   pitchAngleMax: 100
   grenadePrefab: {fileID: 8379429567202717663, guid: 7ec14736583e52e4f8ff00b8b2cd9741, type: 3}
+  carrotPrefab: {fileID: 4760000000000000001, guid: e4f5a6b7c8d94e0f1a2b3c4d5e6f7081, type: 3}
   grenadeHoldPoint: {fileID: 3907378669700495878}
   throwSpeed: 16
   trajectoryLine: {fileID: 3472393740082544524}
@@ -290821,6 +290822,8 @@ MonoBehaviour:
   landminePreviewPrefab: {fileID: 6666970248652088232, guid: c3be8f9c5c86468c966ce3cd85a41da7, type: 3}
   bananaPeelPrefab: {fileID: 4750000000000000001, guid: 9a6fe0c62d4f4de9abc73ca0ef3edc96, type: 3}
   bananaPeelPreviewPrefab: {fileID: 4750000000000000001, guid: bfb1e752e796497d9a55575e589bbad8, type: 3}
+  carrotPrefab: {fileID: 4760000000000000001, guid: e4f5a6b7c8d94e0f1a2b3c4d5e6f7081, type: 3}
+  carrotPreviewPrefab: {fileID: 4770000000000000001, guid: f5a6b7c8d9e04f1a2b3c4d5e6f708192, type: 3}
 --- !u!1 &8801000000000000019
 GameObject:
   m_ObjectHideFlags: 0

@@ -41,7 +41,14 @@ namespace HareAndTortoise
 
             if (heldItem != null) Destroy(heldItem);
             
-            GameObject prefab = weapon == ItemType.Grenade ? grenadePrefab : launcherPrefab;
+            GameObject prefab = weapon switch
+            {
+                ItemType.Grenade => grenadePrefab,
+                ItemType.GrenadeLauncher => launcherPrefab,
+                ItemType.Carrot => carrotPrefab,
+                _ => null,
+            };
+            if (prefab == null) return;
             heldItem = Instantiate(prefab, grenadeHoldPoint, false);
             heldItem.transform.localPosition = Vector3.zero;
             heldItem.transform.localRotation = Quaternion.identity;

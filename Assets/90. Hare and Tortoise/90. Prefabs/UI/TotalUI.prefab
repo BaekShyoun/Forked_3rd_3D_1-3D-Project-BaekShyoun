@@ -820,6 +820,7 @@ MonoBehaviour:
   landmineIcon: {fileID: 21300000, guid: edae8c2704e846b6bda838219ec4256d, type: 3}
   launcherIcon: {fileID: 21300000, guid: a3d06e792c174466976211c40e320fe9, type: 3}
   bananaIcon: {fileID: 21300000, guid: 27e6c180dcf34f9bba07524881421346, type: 3}
+  carrotIcon: {fileID: 21300000, guid: 4a7c9e2b1d3f4e8a9b0c1d2e3f4a5b6c, type: 3}
   lockIcon: {fileID: 21300000, guid: b7338e694f5042f9b12053592a08a7a5, type: 3}
   itemIconColor: {r: 0.878431, g: 0.694118, b: 0.415686, a: 1}
   itemSlotColor: {r: 0.192157, g: 0.294118, b: 0.239216, a: 1}

@@ -72,6 +72,7 @@ namespace HareAndTortoise
             switch (state)
             {
                 case HareState.ToGoal:
+                    if (TryLureToCarrot()) break;
                     MoveToGoal();
                     break;
                 case HareState.ToSleep:

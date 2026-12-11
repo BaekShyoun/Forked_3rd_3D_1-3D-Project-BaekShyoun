@@ -25,6 +25,8 @@ namespace HareAndTortoise
         [SerializeField] private GameObject landminePreviewPrefab;
         [SerializeField] private GameObject bananaPeelPrefab;
         [SerializeField] private GameObject bananaPeelPreviewPrefab;
+        [SerializeField] private GameObject carrotPrefab;
+        [SerializeField] private GameObject carrotPreviewPrefab;
         [SerializeField] private float itemHoverRadius = 0.3f;
         [SerializeField] private float removeClickMaxMove = 5f;
         private Vector2 mapMin;
@@ -33,6 +35,7 @@ namespace HareAndTortoise
         private CinemachineCamera prepCamera;
         private GameObject landminePreview;
         private GameObject bananaPeelPreview;
+        private GameObject carrotPreview;
         private PlaceableItem hoveredItem;
         // 준비 단계 아이템 바의 칸 순서대로 놓인 설치 아이템
         private List<ItemType> placeItems;
@@ -59,6 +62,7 @@ namespace HareAndTortoise
 
             landminePreview = CreatePreview(landminePreviewPrefab);
             bananaPeelPreview = CreatePreview(bananaPeelPreviewPrefab);
+            carrotPreview = CreatePreview(carrotPreviewPrefab);
         }
 
         private void Start()
@@ -124,6 +128,7 @@ namespace HareAndTortoise
         {
             ItemType.Landmine => landminePrefab,
             ItemType.BananaPeel => bananaPeelPrefab,
+            ItemType.Carrot => carrotPrefab,
             _ => null,
         };
 
@@ -132,6 +137,7 @@ namespace HareAndTortoise
         {
             ItemType.Landmine => landminePreview,
             ItemType.BananaPeel => bananaPeelPreview,
+            ItemType.Carrot => carrotPreview,
             _ => null,
         };
         
@@ -172,7 +178,9 @@ namespace HareAndTortoise
             Vector3 position = GetMouseGroundPosition();
 
             if (RaceManager.Instance.TryUseItem(selectedPlaceItem) == false) return;
-            Instantiate(prefab, position, Quaternion.identity);
+            GameObject placed = Instantiate(prefab, position, Quaternion.identity);
+            // 수상한 당근은 던질 때와 같은 프리팹이라, 설치하면 바로 효과를 켠다.
+            if (placed.TryGetComponent(out CarrotItem carrot)) carrot.Activate();
             SoundManager.Play(SoundEffect.LandminePlace);
         }
         
@@ -253,6 +261,7 @@ namespace HareAndTortoise
             
             ShowPreview(ItemType.Landmine, canShow);
             ShowPreview(ItemType.BananaPeel, canShow);
+            ShowPreview(ItemType.Carrot, canShow);
         }
         
         // 보여 줄 수 있는 상황이면서 지금 고른 아이템일 때만 그 미리보기를 켬

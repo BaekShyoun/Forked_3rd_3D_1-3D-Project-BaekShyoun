@@ -8,5 +8,6 @@
         Landmine,
         GrenadeLauncher,
         BananaPeel,
+        Carrot, // 수상한 당근
     }
 }

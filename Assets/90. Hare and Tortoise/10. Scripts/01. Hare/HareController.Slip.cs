@@ -19,13 +19,14 @@ namespace HareAndTortoise
             if (RaceManager.Instance.CanAttack == false) return false;
             switch (state)
             {
-                case HareState.Sleeping or HareState.Attacked
-                    or HareState.GettingUp:
+                case HareState.Attacked or HareState.GettingUp:
                     return false;
                 case HareState.ToGoal:
                     returnPos = agent.nextPosition;
                     break;
             }
+
+            ReleaseCarrot();
 
             // 멈추기 전에 달리던 속도를 기억해 둔다
             Vector3 runVelocity = agent.enabled ? agent.velocity : Vector3.zero;

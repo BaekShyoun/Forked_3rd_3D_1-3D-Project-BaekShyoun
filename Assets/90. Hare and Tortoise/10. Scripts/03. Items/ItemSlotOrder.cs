@@ -14,17 +14,19 @@ namespace HareAndTortoise
     // 단계별 아이템 바의 칸 순서와 칸 번호 키
     public static class ItemSlotOrder
     {
-        // 새 아이템을 만들면 쓰는 단계의 목록 맨 뒤에 추가할 것
+        // 새 아이템을 만들면 쓰는 단계의 목록 맨 뒤에 추가할 것(두 단계 모두 쓰면 양쪽에)
         private static readonly ItemType[] preparationItems =
         {
             ItemType.Landmine,
             ItemType.BananaPeel,
+            ItemType.Carrot,
         };
 
         private static readonly ItemType[] raceItems =
         {
             ItemType.Grenade,
             ItemType.GrenadeLauncher,
+            ItemType.Carrot,
         };
 
         // 칸 번호 순서대로의 키: 첫 칸 1 … 아홉째 칸 9, 열째 칸 0
