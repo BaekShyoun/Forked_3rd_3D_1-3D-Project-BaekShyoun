@@ -15,6 +15,9 @@ namespace HareAndTortoise
 
         public bool HasRoute => inlineWaypoints != null && inlineWaypoints.childCount > 0;
         public bool HasDoneRoute => HasRoute && waypointIndex >= inlineWaypoints.childCount;
+
+        // 위치에서 가장 가까운 토끼 경로 위의 점. 경로가 없으면 위치 그대로
+        public Vector3 GetNearestRoutePoint(Vector3 position) => WaypointPath.NearestPoint(inlineWaypoints, position);
         
         // 마지막 경유지로 향하는 도중 날아가 결승선을 넘어도 골인을 인정한다.
         public bool CanFinishInFlight 

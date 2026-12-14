@@ -12,6 +12,9 @@ namespace HareAndTortoise
         
         public bool HasRoute => outlineWaypoints != null && outlineWaypoints.childCount > 0;
         public bool HasDoneRoute => HasRoute && waypointIndex >= outlineWaypoints.childCount;
+
+        // 위치에서 가장 가까운 거북이 경로 위의 점. 경로가 없으면 위치 그대로
+        public Vector3 GetNearestRoutePoint(Vector3 position) => WaypointPath.NearestPoint(outlineWaypoints, position);
         
         # region Stage1 전용 메서드
 

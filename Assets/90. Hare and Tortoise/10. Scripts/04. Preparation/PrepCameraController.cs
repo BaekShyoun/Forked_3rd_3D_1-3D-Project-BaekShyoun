@@ -84,6 +84,12 @@ namespace HareAndTortoise
             position.x += (mouseX - 0.5f) * halfWidth * 2f;
             position.z += (mouseY - 0.5f) * halfHeight * 2f;
 
+            return SnapToGround(position);
+        }
+
+        // 위치의 높이를 그 자리 지형 높이로 맞춘다.
+        public Vector3 SnapToGround(Vector3 position)
+        {
             position.y = terrain.SampleHeight(position) + terrain.GetPosition().y;
             return position;
         }

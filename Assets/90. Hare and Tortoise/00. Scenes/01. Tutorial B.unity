@@ -6672,6 +6672,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57c8e3d434a64b36ac030855f2137d4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HareAndTortoise.ItemPlacementController
+  invalidPreviewMaterial: {fileID: 2100000, guid: a7aa5519bf954facb79012665a5caf5f, type: 2}
   landminePrefab: {fileID: 6666970248652088232, guid: 8ebf8f8bd7ddcad40b5bb4f0e0f5b089, type: 3}
   landminePreviewPrefab: {fileID: 6666970248652088232, guid: c3be8f9c5c86468c966ce3cd85a41da7, type: 3}
 --- !u!4 &3016049804644079811

@@ -56,6 +56,7 @@ namespace HareAndTortoise
             if (PauseController.IsPaused) return;
             LockCursor();
             UpdatePosition();
+            UpdatePush();
             UpdateAngle();
             RecoverRecoil();
 
@@ -115,7 +116,8 @@ namespace HareAndTortoise
             Vector2 inputAxis = SimpleInput.GetMoveAxisRaw();
             if (inputAxis.sqrMagnitude < 0.00001f) return;
 
-            animator.SetFloat(Speed, moveSpeed);
+            float speed = CurrentMoveSpeed;
+            animator.SetFloat(Speed, speed);
             // inputAxis를 3차원 입력 벡터로 바꿔줍니다.
             Vector3 inputVector = new Vector3(inputAxis.x, 0f, inputAxis.y);
             
@@ -126,8 +128,8 @@ namespace HareAndTortoise
             // inputVector를 yaw만큼 회전시킨 이동 벡터를 생성합니다.            
             Vector3 moveVector = (yaw * inputVector).normalized;
             // 내가 이번 프레임에 이동해야할 월드 벡터가 나옵니다.
-            transform.position += moveVector * (moveSpeed * Time.deltaTime);
-            IsMoving = moveSpeed > 0f;
+            transform.position += moveVector * (speed * Time.deltaTime);
+            IsMoving = speed > 0f;
 
             // 몸과 루트의 회전적용합니다
             Quaternion targetRotation = Quaternion.LookRotation(moveVector);

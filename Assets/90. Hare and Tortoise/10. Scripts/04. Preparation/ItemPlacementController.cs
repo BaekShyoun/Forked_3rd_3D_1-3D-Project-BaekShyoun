@@ -22,8 +22,16 @@ namespace HareAndTortoise
         [SerializeField] private float itemHoverRadius = 0.3f;
         [SerializeField] private float removeClickMaxMove = 5f;
 
+        [Header("Place Check")]
+        [SerializeField] private Material invalidPreviewMaterial;       // 설치할 수 없을 때 미리보기 재질(빨강)
+        [SerializeField] private Vector3 pendulumCheckHalfSize = new Vector3(3.8f, 2f, 1.2f); // 진자 둘레 겹침 검사 상자 반 크기(진자 기준: 좌우·높이·코스 방향)
+        [SerializeField] private float racerClearance = 5f;             // 출발선의 토끼·거북이에서 이만큼 안에는 진자 설치 금지
+
         private PrepCameraController prepCamera;
         private HareController hare;
+        private TortoiseController tortoise;
+        // 미리보기 렌더러와 원래 재질. 설치할 수 없을 때 빨강으로 바꿨다가 되돌린다.
+        private readonly Dictionary<GameObject, (Renderer[] renderers, Material[] materials)> previewRenderers = new();
         private GameObject landminePreview;
         private GameObject bananaPeelPreview;
         private GameObject carrotPreview;
@@ -55,6 +63,7 @@ namespace HareAndTortoise
         private void Start()
         {
             hare = FindFirstObjectByType<HareController>();
+            tortoise = FindFirstObjectByType<TortoiseController>();
             // 처음에는 아이템 바의 첫 칸을 고른 상태로 시작
             placeItems = RaceManager.Instance.GetSlotItems(ItemPhase.Preparation);
             if (placeItems.Count > 0) selectedPlaceItem = placeItems[0];
@@ -80,6 +89,11 @@ namespace HareAndTortoise
             if (prefab == null) return null;
             GameObject preview = Instantiate(prefab);
             preview.SetActive(false);
+
+            Renderer[] renderers = preview.GetComponentsInChildren<Renderer>(true);
+            Material[] materials = new Material[renderers.Length];
+            for (int i = 0; i < renderers.Length; i++) materials[i] = renderers[i].sharedMaterial;
+            previewRenderers[preview] = (renderers, materials);
             return preview;
         }
 
@@ -103,10 +117,48 @@ namespace HareAndTortoise
             _ => null,
         };
 
+        // 설치할 위치. 진자는 마우스에서 가장 가까운 코스 가운데(토끼·거북이 경로의 중간)로 붙인다.
+        private Vector3 GetPlacePosition(ItemType item)
+        {
+            Vector3 mouse = prepCamera.GetMouseGroundPosition();
+            if (item != ItemType.Pendulum || hare == null || hare.HasRoute == false) return mouse;
+
+            Vector3 center = hare.GetNearestRoutePoint(mouse);
+            if (tortoise != null && tortoise.HasRoute)
+                center = (center + tortoise.GetNearestRoutePoint(mouse)) * 0.5f;
+            return prepCamera.SnapToGround(center);
+        }
+
+        // 진자는 코스 방향을 앞(+Z)으로 놓아 코스를 가로질러 흔들리게, 나머지는 회전 없이
         private Quaternion GetPlaceRotation(ItemType item, Vector3 position)
         {
             if (item != ItemType.Pendulum || hare == null) return Quaternion.identity;
             return Quaternion.LookRotation(hare.GetRouteDirection(position));
+        }
+
+        // 그 자리에 설치할 수 있는지. 지금은 진자만 검사한다(지뢰·바나나·당근은 어디든 설치).
+        // 진자: 출발선의 토끼·거북이 근처 금지, 진자 둘레 상자 안에 다른 설치 아이템(진자 포함)이 있으면 금지
+        private bool CanPlace(ItemType item, Vector3 position, Quaternion rotation)
+        {
+            if (item != ItemType.Pendulum) return true;
+
+            if (IsNear(hare, position) || IsNear(tortoise, position)) return false;
+
+            Vector3 boxCenter = position + rotation * new Vector3(0f, pendulumCheckHalfSize.y, 0f);
+            Collider[] hits = Physics.OverlapBox(boxCenter, pendulumCheckHalfSize, rotation, ~0, QueryTriggerInteraction.Collide);
+            foreach (Collider hit in hits)
+            {
+                if (hit.GetComponent<PlaceableItem>() != null) return false;
+            }
+            return true;
+        }
+
+        private bool IsNear(Component racer, Vector3 position)
+        {
+            if (racer == null) return false;
+            Vector3 offset = racer.transform.position - position;
+            offset.y = 0f;
+            return offset.sqrMagnitude < racerClearance * racerClearance;
         }
 
         // 설치 아이템을 고른다. 이 스테이지에서 쓸 수 없거나 남은 개수가 0이면 "사용 불가" 소리만
@@ -143,11 +195,17 @@ namespace HareAndTortoise
             GameObject prefab = GetPlacePrefab(selectedPlaceItem);
             if (prefab == null) return;
 
-            Vector3 position = prepCamera.GetMouseGroundPosition();
+            Vector3 position = GetPlacePosition(selectedPlaceItem);
+            Quaternion rotation = GetPlaceRotation(selectedPlaceItem, position);
+            // 설치할 수 없는 자리면 개수를 쓰지 않고 "사용 불가" 소리만
+            if (CanPlace(selectedPlaceItem, position, rotation) == false)
+            {
+                SoundManager.Play(SoundEffect.ItemUnavailable);
+                return;
+            }
 
             if (RaceManager.Instance.TryUseItem(selectedPlaceItem) == false) return;
-            GameObject placed = Instantiate(prefab, position,
-                GetPlaceRotation(selectedPlaceItem, position));
+            GameObject placed = Instantiate(prefab, position, rotation);
             // 수상한 당근은 던질 때와 같은 프리팹이라, 설치하면 바로 효과를 켠다.
             if (placed.TryGetComponent(out CarrotItem carrot)) carrot.Activate();
             SoundManager.Play(SoundEffect.LandminePlace);
@@ -225,9 +283,19 @@ namespace HareAndTortoise
             bool isOn = canShow && item == selectedPlaceItem;
             preview.SetActive(isOn);
             if (isOn == false) return;
-            Vector3 position = prepCamera.GetMouseGroundPosition();
-            preview.transform.SetPositionAndRotation(position, 
-                GetPlaceRotation(item, position));
+            Vector3 position = GetPlacePosition(item);
+            Quaternion rotation = GetPlaceRotation(item, position);
+            preview.transform.SetPositionAndRotation(position, rotation);
+            SetPreviewValid(preview, CanPlace(item, position, rotation));
+        }
+
+        // 설치할 수 있으면 원래 재질(민트), 없으면 빨강
+        private void SetPreviewValid(GameObject preview, bool isValid)
+        {
+            if (invalidPreviewMaterial == null) return;
+            if (previewRenderers.TryGetValue(preview, out var entry) == false) return;
+            for (int i = 0; i < entry.renderers.Length; i++)
+                entry.renderers[i].sharedMaterial = isValid ? entry.materials[i] : invalidPreviewMaterial;
         }
 
         #endregion
