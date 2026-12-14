@@ -13,8 +13,6 @@ namespace HareAndTortoise
         [SerializeField] private float swingPeriod = 2f;   // 한 번 왕복하는 시간(초)
 
         [Header("Hit")]
-        [SerializeField] private float tortoiseSpeedMultiplier = 0.7f; // 맞은 거북이 속도 배율
-        [SerializeField] private float tortoiseSlowDuration = 3f;      // 감속 시간(초). 감속 중 또 맞으면 다시 이 시간
         [SerializeField] private float tortoisePushDistance = 0.8f;    // 거북이가 추가 가던 쪽으로 밀리는 거리(m)
         [SerializeField] private float tortoisePushDuration = 0.25f;   // 밀리는 데 걸리는 시간(초)
         [SerializeField] private float hitCooldown = 1f;               // 같은 대상을 다시 맞히기까지의 시간(초)
@@ -79,7 +77,6 @@ namespace HareAndTortoise
             {
                 if (Time.time - lastTortoiseHitTime < hitCooldown) return;
                 lastTortoiseHitTime = Time.time;
-                tortoise.ApplySlow(tortoiseSpeedMultiplier, tortoiseSlowDuration);
                 tortoise.ApplyPush(direction, tortoisePushDistance, tortoisePushDuration);
             }
         }

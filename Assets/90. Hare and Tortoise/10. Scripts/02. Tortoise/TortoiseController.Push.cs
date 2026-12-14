@@ -2,24 +2,12 @@ using UnityEngine;
 
 namespace HareAndTortoise
 {
-    // 진자 등에 맞았을 때 잠깐 느려지고 살짝 밀리는 처리
+    // 진자 등에 맞았을 때 살짝 밀리는 처리
     public partial class TortoiseController
     {
-        private float slowMultiplier = 1f;
-        private float slowEndTime;
         // 밀리는 속도. 맞은 순간 가장 빠르고 일정하게 줄어 0이 된다.
         private Vector3 pushVelocity;
         private float pushDeceleration;
-
-        // 지금 이동 속도. 감속 중이면 배율을 곱한다.
-        private float CurrentMoveSpeed => Time.time < slowEndTime ? moveSpeed * slowMultiplier : moveSpeed;
-
-        // multiplier 배율로 duration초 동안 감속. 감속 중 또 맞으면 남은 시간을 다시 duration으로
-        public void ApplySlow(float multiplier, float duration)
-        {
-            slowMultiplier = multiplier;
-            slowEndTime = Time.time + duration;
-        }
 
         // direction 쪽으로 duration초 동안 distance만큼 미끄러지듯 밀린다(순간이동하지 않게).
         public void ApplyPush(Vector3 direction, float distance, float duration)

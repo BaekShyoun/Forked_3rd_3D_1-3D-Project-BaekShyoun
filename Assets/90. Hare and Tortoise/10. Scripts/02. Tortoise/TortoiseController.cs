@@ -117,7 +117,7 @@ namespace HareAndTortoise
             Vector2 inputAxis = SimpleInput.GetMoveAxisRaw();
             if (inputAxis.sqrMagnitude < 0.00001f) return;
 
-            float speed = CurrentMoveSpeed;
+            float speed = moveSpeed;
             animator.SetFloat(Speed, speed);
             // inputAxis를 3차원 입력 벡터로 바꿔줍니다.
             Vector3 inputVector = new Vector3(inputAxis.x, 0f, inputAxis.y);

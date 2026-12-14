@@ -1110,8 +1110,6 @@ MonoBehaviour:
   swing: {fileID: 4780000000000000040}
   maxAngle: 26
   swingPeriod: 2
-  tortoiseSpeedMultiplier: 0.7
-  tortoiseSlowDuration: 3
   tortoisePushDistance: 0.8
   tortoisePushDuration: 0.25
   hitCooldown: 1
