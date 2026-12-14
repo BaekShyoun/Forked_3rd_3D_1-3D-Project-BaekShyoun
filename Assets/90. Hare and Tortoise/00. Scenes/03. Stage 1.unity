@@ -290736,6 +290736,7 @@ GameObject:
   - component: {fileID: 8801000000000000007}
   - component: {fileID: 8801000000000000008}
   - component: {fileID: 8801000000000000009}
+  - component: {fileID: 8809900000000000001}
   m_Layer: 0
   m_Name: PrepareCamera
   m_TagString: Untagged
@@ -290818,12 +290819,26 @@ MonoBehaviour:
   minSize: 1
   maxSize: 60
   terrain: {fileID: 981207912}
+--- !u!114 &8809900000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8801000000000000006}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57c8e3d434a64b36ac030855f2137d4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HareAndTortoise.ItemPlacementController
   landminePrefab: {fileID: 6666970248652088232, guid: 8ebf8f8bd7ddcad40b5bb4f0e0f5b089, type: 3}
   landminePreviewPrefab: {fileID: 6666970248652088232, guid: c3be8f9c5c86468c966ce3cd85a41da7, type: 3}
   bananaPeelPrefab: {fileID: 4750000000000000001, guid: 9a6fe0c62d4f4de9abc73ca0ef3edc96, type: 3}
   bananaPeelPreviewPrefab: {fileID: 4750000000000000001, guid: bfb1e752e796497d9a55575e589bbad8, type: 3}
   carrotPrefab: {fileID: 4760000000000000001, guid: e4f5a6b7c8d94e0f1a2b3c4d5e6f7081, type: 3}
   carrotPreviewPrefab: {fileID: 4770000000000000001, guid: f5a6b7c8d9e04f1a2b3c4d5e6f708192, type: 3}
+  pendulumPrefab: {fileID: 4780000000000000001, guid: c086fe489a4f4e74860515b8184f6a1c, type: 3}
+  pendulumPreviewPrefab: {fileID: 4780000000000000001, guid: 6cc4770d01434578b560deb58a32cb34, type: 3}
 --- !u!1 &8801000000000000019
 GameObject:
   m_ObjectHideFlags: 0

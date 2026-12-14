@@ -8777,6 +8777,18 @@ MonoBehaviour:
   minSize: 1
   maxSize: 60
   terrain: {fileID: 990000003}
+--- !u!114 &8802000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4721807226752176509}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57c8e3d434a64b36ac030855f2137d4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HareAndTortoise.ItemPlacementController
   landminePrefab: {fileID: 6666970248652088232, guid: 8ebf8f8bd7ddcad40b5bb4f0e0f5b089, type: 3}
   landminePreviewPrefab: {fileID: 6666970248652088232, guid: c3be8f9c5c86468c966ce3cd85a41da7, type: 3}
 --- !u!4 &3804394039269720629
@@ -9296,6 +9308,7 @@ GameObject:
   - component: {fileID: 6315934655922276587}
   - component: {fileID: 5174805145769466235}
   - component: {fileID: 3798476960706031967}
+  - component: {fileID: 8802000000000000001}
   m_Layer: 0
   m_Name: PrepareCamera
   m_TagString: Untagged

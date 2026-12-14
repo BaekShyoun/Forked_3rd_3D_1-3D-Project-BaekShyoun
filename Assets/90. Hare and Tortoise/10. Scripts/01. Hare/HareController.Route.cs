@@ -133,6 +133,36 @@ namespace HareAndTortoise
             return true;
         }
         
+        public Vector3 GetRouteDirection(Vector3 position)
+        {
+            if (HasRoute == false) return Vector3.forward;
+            int nearest = FindNearestWaypointIndex(position);
+            int last = inlineWaypoints.childCount - 1;
+            Vector3 previous =
+                inlineWaypoints.GetChild(Mathf.Max(nearest - 1, 0)).position;
+            Vector3 next =
+                inlineWaypoints.GetChild(Mathf.Min(nearest + 1, last)).position;
+            Vector3 direction = next - previous;
+            direction.y = 0f;
+            return direction.sqrMagnitude > 0.0001f 
+                ? direction.normalized : Vector3.forward;
+        }
+
+        private int FindNearestWaypointIndex(Vector3 position)
+        {
+            int nearest = 0;
+            float nearestSqrDistance = float.MaxValue;
+            for (int i = 0; i < inlineWaypoints.childCount; i++)
+            {
+                Vector3 offset = inlineWaypoints.GetChild(i).position - position;
+                offset.y = 0f;
+                if (offset.sqrMagnitude >= nearestSqrDistance) continue;
+                nearestSqrDistance = offset.sqrMagnitude;
+                nearest = i;
+            }
+            return nearest;
+        }
+        
         # endregion
     }
 }

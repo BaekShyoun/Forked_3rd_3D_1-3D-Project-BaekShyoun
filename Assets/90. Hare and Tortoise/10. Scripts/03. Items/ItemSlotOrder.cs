@@ -20,6 +20,7 @@ namespace HareAndTortoise
             ItemType.Landmine,
             ItemType.BananaPeel,
             ItemType.Carrot,
+            ItemType.Pendulum,
         };
 
         private static readonly ItemType[] raceItems =
