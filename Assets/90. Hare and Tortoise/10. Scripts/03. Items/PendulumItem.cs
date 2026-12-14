@@ -9,7 +9,7 @@ namespace HareAndTortoise
     {
         [Header("Swing")]
         [SerializeField] private Transform swing;          // 돌릴 오브젝트(Swing). 로컬 Z축으로 돌면 코스를 가로지름
-        [SerializeField] private float maxAngle = 60f;     // 좌우 최대 각도
+        [SerializeField] private float maxAngle = 26f;     // 좌우 최대 각도. 막대 6m에서 26°면 옆으로 약 2.6m(추 반지름 더해 3.1m, 다리 안쪽 3.5m)
         [SerializeField] private float swingPeriod = 2f;   // 한 번 왕복하는 시간(초)
 
         [Header("Hit")]

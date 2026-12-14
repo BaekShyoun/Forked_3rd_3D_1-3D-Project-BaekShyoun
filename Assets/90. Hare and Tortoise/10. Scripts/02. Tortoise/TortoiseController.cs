@@ -57,6 +57,7 @@ namespace HareAndTortoise
             LockCursor();
             UpdatePosition();
             UpdatePush();
+            ResolveObstacles();
             UpdateAngle();
             RecoverRecoil();
 

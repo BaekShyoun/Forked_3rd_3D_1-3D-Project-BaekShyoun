@@ -121,6 +121,7 @@ GameObject:
   - component: {fileID: 4780000000000000009}
   - component: {fileID: 4780000000000000010}
   - component: {fileID: 4780000000000000011}
+  - component: {fileID: 4780000000000000097}
   m_Layer: 0
   m_Name: LegFrontL
   m_TagString: Untagged
@@ -137,8 +138,8 @@ Transform:
   m_GameObject: {fileID: 4780000000000000007}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.6, y: 1.85, z: 0.6}
-  m_LocalScale: {x: 0.2, y: 3.7, z: 0.2}
+  m_LocalPosition: {x: -3.6, y: 3.35, z: 0.6}
+  m_LocalScale: {x: 0.2, y: 6.7, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4780000000000000006}
@@ -215,7 +216,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -233,6 +234,7 @@ GameObject:
   - component: {fileID: 4780000000000000014}
   - component: {fileID: 4780000000000000015}
   - component: {fileID: 4780000000000000016}
+  - component: {fileID: 4780000000000000096}
   m_Layer: 0
   m_Name: LegFrontR
   m_TagString: Untagged
@@ -249,8 +251,8 @@ Transform:
   m_GameObject: {fileID: 4780000000000000012}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.6, y: 1.85, z: 0.6}
-  m_LocalScale: {x: 0.2, y: 3.7, z: 0.2}
+  m_LocalPosition: {x: 3.6, y: 3.35, z: 0.6}
+  m_LocalScale: {x: 0.2, y: 6.7, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4780000000000000006}
@@ -327,7 +329,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -360,7 +362,7 @@ Transform:
   m_GameObject: {fileID: 4780000000000000017}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 3.75, z: 0.6}
+  m_LocalPosition: {x: 0, y: 6.75, z: 0.6}
   m_LocalScale: {x: 7.4, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -435,6 +437,7 @@ GameObject:
   - component: {fileID: 4780000000000000023}
   - component: {fileID: 4780000000000000024}
   - component: {fileID: 4780000000000000025}
+  - component: {fileID: 4780000000000000095}
   m_Layer: 0
   m_Name: LegBackL
   m_TagString: Untagged
@@ -451,8 +454,8 @@ Transform:
   m_GameObject: {fileID: 4780000000000000021}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.6, y: 1.85, z: -0.6}
-  m_LocalScale: {x: 0.2, y: 3.7, z: 0.2}
+  m_LocalPosition: {x: -3.6, y: 3.35, z: -0.6}
+  m_LocalScale: {x: 0.2, y: 6.7, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4780000000000000006}
@@ -529,7 +532,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -547,6 +550,7 @@ GameObject:
   - component: {fileID: 4780000000000000028}
   - component: {fileID: 4780000000000000029}
   - component: {fileID: 4780000000000000030}
+  - component: {fileID: 4780000000000000094}
   m_Layer: 0
   m_Name: LegBackR
   m_TagString: Untagged
@@ -563,8 +567,8 @@ Transform:
   m_GameObject: {fileID: 4780000000000000026}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.6, y: 1.85, z: -0.6}
-  m_LocalScale: {x: 0.2, y: 3.7, z: 0.2}
+  m_LocalPosition: {x: 3.6, y: 3.35, z: -0.6}
+  m_LocalScale: {x: 0.2, y: 6.7, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4780000000000000006}
@@ -641,7 +645,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -674,7 +678,7 @@ Transform:
   m_GameObject: {fileID: 4780000000000000031}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 3.75, z: -0.6}
+  m_LocalPosition: {x: 0, y: 6.75, z: -0.6}
   m_LocalScale: {x: 7.4, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -764,7 +768,7 @@ Transform:
   m_GameObject: {fileID: 4780000000000000035}
   serializedVersion: 2
   m_LocalRotation: {x: 0.707107, y: 0, z: 0, w: 0.707107}
-  m_LocalPosition: {x: 0, y: 3.6, z: 0}
+  m_LocalPosition: {x: 0, y: 6.6, z: 0}
   m_LocalScale: {x: 0.12, y: 0.6, z: 0.12}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -852,7 +856,7 @@ Transform:
   m_GameObject: {fileID: 4780000000000000039}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 3.6, z: 0}
+  m_LocalPosition: {x: 0, y: 6.6, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -887,8 +891,8 @@ Transform:
   m_GameObject: {fileID: 4780000000000000041}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -1.5, z: 0}
-  m_LocalScale: {x: 0.08, y: 3, z: 0.08}
+  m_LocalPosition: {x: 0, y: -3, z: 0}
+  m_LocalScale: {x: 0.08, y: 6, z: 0.08}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4780000000000000040}
@@ -980,7 +984,7 @@ Transform:
   m_GameObject: {fileID: 4780000000000000045}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -3, z: 0}
+  m_LocalPosition: {x: 0, y: -6, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1104,7 +1108,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HareAndTortoise.PendulumItem
   swing: {fileID: 4780000000000000040}
-  maxAngle: 60
+  maxAngle: 26
   swingPeriod: 2
   tortoiseSpeedMultiplier: 0.7
   tortoiseSlowDuration: 3
@@ -1123,3 +1127,51 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef63203c3cf244808b1276673096e96d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HareAndTortoise.PendulumBob
+--- !u!114 &4780000000000000097
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4780000000000000007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10087c30d4b448fca2e3e5e2dbd177c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HareAndTortoise.TortoiseObstacle
+--- !u!114 &4780000000000000096
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4780000000000000012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10087c30d4b448fca2e3e5e2dbd177c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HareAndTortoise.TortoiseObstacle
+--- !u!114 &4780000000000000095
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4780000000000000021}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10087c30d4b448fca2e3e5e2dbd177c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HareAndTortoise.TortoiseObstacle
+--- !u!114 &4780000000000000094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4780000000000000026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10087c30d4b448fca2e3e5e2dbd177c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HareAndTortoise.TortoiseObstacle
